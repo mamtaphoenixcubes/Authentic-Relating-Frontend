@@ -275,10 +275,9 @@ export default function GiftsSection() {
           <Box
             sx={{
               display: "flex",
-              alignItems: { xs: "stretch", md: "center" },
-              justifyContent: "space-between",
-              gap: { xs: 2, md: 4 },
-              flexDirection: { xs: "column", md: "row" },
+              alignItems: "stretch",
+              flexDirection: "column",
+              gap: spacing[2],
               mb: {
                 xs: spacing.gifts.headerBottom.xs / 4,
                 sm: spacing.gifts.headerBottom.sm / 4,
@@ -286,7 +285,15 @@ export default function GiftsSection() {
               },
             }}
           >
-            <Box sx={{ width: { xs: "100%", md: "66.666%" } }}>
+            <Box
+              sx={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: { xs: 1.5, sm: 3 },
+              }}
+            >
               <Typography
                 sx={{
                   fontFamily: typography.fonts.heading,
@@ -300,12 +307,55 @@ export default function GiftsSection() {
                   letterSpacing: typography.gifts.title.letterSpacing,
                   textAlign: typography.gifts.title.textAlign,
                   color: colors.gifts.title,
-                  mb: spacing[2],
+                  mb: 0,
+                  flex: 1,
                 }}
               >
                 The Good Stuff
               </Typography>
 
+              <MotionButton
+                onClick={() => router.push("/freestuff/")}
+                variant="default"
+                whileHover={{ scale: 1.05, y: -3, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+                whileTap={{ scale: 0.95 }}
+                sx={{
+                  width: { xs: "170px", sm: "200px", md: "240px" },
+                  maxWidth: { xs: "170px", sm: "200px", md: "240px" },
+                  height: { xs: "44px", sm: "44px", md: "48px" },
+                  px: { xs: 1.5, sm: 1.5, md: 2.5 },
+                  fontSize: { xs: "12px", sm: "14px", md: "15px" },
+                  fontWeight: 700,
+                  textTransform: "none",
+                  borderRadius: "12px",
+                  color: "#F9F9F9",
+                  background: buttonGradient,
+                  border: "none",
+                  position: "relative",
+                  overflow: "hidden",
+                  transform: "translateZ(0)",
+                  boxShadow: "0px 6px 15px rgba(0, 0, 0, 0.15)",
+                  flexShrink: 0,
+                  "&::before": {
+                    content: '""', position: "absolute", inset: 0,
+                    borderRadius: "inherit", padding: "2px",
+                    background: "linear-gradient(90deg, #fff4f2 0%, #f57067 100%)",
+                    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                    WebkitMaskComposite: "xor", maskComposite: "exclude",
+                    pointerEvents: "none", zIndex: 0,
+                  },
+                  "& .MuiButton-label, & > *": { position: "relative", zIndex: 1 },
+                  "&:hover": {
+                    background: "linear-gradient(90deg, #f57067 0%, #e85d54 100%)",
+                    boxShadow: "0px 8px 20px rgba(0, 0, 0, 0.2)",
+                  },
+                }}
+              >
+                Explore the Good Stuff
+              </MotionButton>
+            </Box>
+
+            <Box sx={{ width: "100%" }}>
               <Typography
                 sx={{
                   fontFamily: typography.fonts.body,
@@ -331,57 +381,6 @@ export default function GiftsSection() {
               </Typography>
             </Box>
 
-            <MotionButton
-              onClick={() => router.push("/freestuff/")}
-              variant="default"
-              whileHover={{
-                scale: 1.05,
-                y: -3,
-                transition: { type: "spring", stiffness: 300, damping: 20 },
-              }}
-              whileTap={{ scale: 0.95 }}
-              sx={{
-                maxWidth: { xs: "100%", sm: "200px", md: "240px" },
-                width: { xs: "100%", sm: "200px", md: "240px" },
-                height: { xs: "48px", sm: "44px", md: "48px" },
-                px: { xs: 2.5, sm: 1.5, md: 2.5 },
-                fontSize: { xs: "13px", sm: "14px", md: "15px" },
-                fontWeight: 700,
-                textTransform: "none",
-                borderRadius: "12px",
-                color: "#F9F9F9",
-                background: buttonGradient,
-                border: "none",
-                position: "relative",
-                overflow: "hidden",
-                transform: "translateZ(0)",
-                boxShadow: "0px 6px 15px rgba(0, 0, 0, 0.15)",
-                flexShrink: 0,
-                "&::before": {
-                  content: '""',
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: "inherit",
-                  padding: "2px",
-                  background: "linear-gradient(90deg, #fff4f2 0%, #f57067 100%)",
-                  WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                  WebkitMaskComposite: "xor",
-                  maskComposite: "exclude",
-                  pointerEvents: "none",
-                  zIndex: 0,
-                },
-                "& .MuiButton-label, & > *": {
-                  position: "relative",
-                  zIndex: 1,
-                },
-                "&:hover": {
-                  background: "linear-gradient(90deg, #f57067 0%, #e85d54 100%)",
-                  boxShadow: "0px 8px 20px rgba(0, 0, 0, 0.2)",
-                },
-              }}
-            >
-              Explore the Good Stuff
-            </MotionButton>
           </Box>
 
           {/* ERROR STATE */}

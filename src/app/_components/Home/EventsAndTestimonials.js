@@ -759,7 +759,7 @@ export const EventsAndTestimonials = () => {
             xs: 4,
             md: 6,
           }}
-          alignItems="center"
+          alignItems="stretch"
         >
           {/* ==================================================
               LEFT SIDE
@@ -774,6 +774,13 @@ export const EventsAndTestimonials = () => {
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
+              style={{
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+              }}
             >
               {/* ==================================================
                   MAIN HEADING
@@ -869,6 +876,7 @@ export const EventsAndTestimonials = () => {
                 onClick={() => router.push("/events")}
                 variant="glass"
                 sx={{
+                  mt: "auto",
                   width: { xs: '100%', sm: 'auto' },
                   borderRadius: '11px',
                   background: 'rgb(130, 180, 226)',

@@ -57,10 +57,7 @@ export default function ClientTestimonial() {
           textAlign="center"
           sx={{
             ...testimonial.title,
-            mb: {
-              xs: spacing.clientTestimonial.headerBottom.xs / 4,
-              md: spacing.clientTestimonial.headerBottom.md / 4,
-            },
+            mb: spacing.clientTestimonial.headerBottom.xs / 4,
           }}
         >
          The Ripple Effect of Being Seen
@@ -70,11 +67,7 @@ export default function ClientTestimonial() {
               sx={{
                  ...testimonial.text,
                  textAlign: "center",
-                 pb:"2",
-                    mb: {
-                      xs: spacing.clientTestimonial.textBottom.xs / 4,
-                      md: spacing.clientTestimonial.textBottom.md / 4,
-                    },
+                 mb: spacing.clientTestimonial.headerBottom.xs / 4,
               }}
             >
 "One moment of truth. A lifetime of impact."

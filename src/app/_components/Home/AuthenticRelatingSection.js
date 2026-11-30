@@ -519,7 +519,7 @@ export const AuthenticRelatingSection = () => {
               zIndex: 0,
             }}
           >
-            <source src="/video/homevideotemp.mp4" type="video/mp4" />
+            <source src="/video/homeVideo.mp4" type="video/mp4" />
           </video>
 
         </MotionBox>

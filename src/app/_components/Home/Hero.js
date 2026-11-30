@@ -28,7 +28,7 @@ export default function Hero() {
       image: '/slider2.png',
       title: 'Come as you are,',
       subtitle: 'be seen, be heard, be met, and belong.',
-      author: '— Amitabha Bhatia',
+      author: 'Amitabha Bhatia',
     },
   ];
 

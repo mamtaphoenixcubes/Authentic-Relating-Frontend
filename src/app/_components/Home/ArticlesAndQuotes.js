@@ -144,10 +144,18 @@ export const ArticlesAndQuotes = () => {
         fetchData();
     }, []);
 
-    const quoteCategory = quotesCategories.find(
-        (cat) => cat.isPublished === true
-    );
-    const quoteCards = quoteCategory?.cards || [];
+    const quoteCategory = quotesCategories[0];
+    // Show one random quote from each category in the carousel.
+    const quoteCards = quotesCategories
+        .map((category) => {
+            const categoryQuotes = category.cards || [];
+            const quote = categoryQuotes[
+                Math.floor(Math.random() * categoryQuotes.length)
+            ];
+
+            return { category, quote };
+        })
+        .filter(({ quote }) => Boolean(quote));
 
     useEffect(() => {
         const container = quotesScrollRef.current;
@@ -186,20 +194,20 @@ export const ArticlesAndQuotes = () => {
             >
               {/* Header */}
               <Stack
-                direction={{ xs: "column", md: "row" }}
+                direction="row"
                 justifyContent="space-between"
-                alignItems={{ xs: "flex-start", md: "center" }}
-                spacing={3}
+                alignItems="center"
+                spacing={{ xs: 1.5, sm: 3 }}
                 mb={4}
               >
-                <Box maxWidth={{ xs: "100%", sm: 520, md: 620, lg: 820 }}>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
                   <MotionBox variants={fadeInUpVariants}>
                     <Typography
                       variant={{ xs: "h5", sm: "h4", md: "h3" }}
                       fontWeight={700}
                       sx={{
                         color: "#0077D1",
-                        mb: 1,
+                        mb: 0,
                         fontSize: {
                           xs: "1.5rem",
                           sm: "2rem",
@@ -216,28 +224,6 @@ export const ArticlesAndQuotes = () => {
                       The Human Edit
                     </Typography>
 
-                    <Typography
-                      fontWeight={500}
-                      sx={{
-                        color: "#444444",
-                        fontSize: {
-                          xs: "13px",
-                          sm: "14px",
-                          md: "15px",
-                        },
-
-                        lineHeight: {
-                          xs: "1.5",
-                          sm: "1.5",
-                          md: "1.6",
-                        },
-                        mt: { xs: 1, sm: 1.5, md: 2 },
-                      }}
-                    >
-                      Thoughts, stories and fresh perspectives on the
-                      wonderfully messy business of being human. Read. Reflect.
-                      Relate.
-                    </Typography>
                   </MotionBox>
                 </Box>
                 <MotionButton
@@ -250,16 +236,8 @@ export const ArticlesAndQuotes = () => {
                   }}
                   whileTap={{ scale: 0.95 }}
                   sx={{
-                    maxWidth: {
-                      xs: "160px",
-                      sm: "200px",
-                      md: "240px",
-                    },
-                    width: {
-                      xs: "160px",
-                      sm: "200px",
-                      md: "240px",
-                    },
+                    maxWidth: { xs: "160px", sm: "200px", md: "240px" },
+                    width: { xs: "160px", sm: "200px", md: "240px" },
                     height: { xs: "48px", sm: "44px", md: "48px" },
                     px: { xs: 2.5, sm: 1.5, md: 2.5 },
                     fontSize: { xs: "13px", sm: "14px", md: "15px" },
@@ -311,6 +289,15 @@ export const ArticlesAndQuotes = () => {
                   View all Blogs
                 </MotionButton>
               </Stack>
+
+              <MotionBox variants={fadeInUpVariants} sx={{ mb: 4, width: "100%" }}>
+                <Typography
+                  fontWeight={500}
+                  sx={{ color: "#444444", fontSize: { xs: "13px", sm: "14px", md: "15px" }, lineHeight: { xs: "1.5", sm: "1.5", md: "1.6" }, width: "100%" }}
+                >
+                  Thoughts, stories and fresh perspectives on the wonderfully messy business of being human. Read. Reflect. Relate.
+                </Typography>
+              </MotionBox>
 
               {/* Cards - 3 in a row on sm screens - BlogGrid Style */}
               <Stack
@@ -511,13 +498,9 @@ export const ArticlesAndQuotes = () => {
               variants={containerVariants}
             >
               {/* Header with title */}
-              <Stack
-                direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={2}
-              >
-                <MotionBox variants={fadeInUpVariants}>
+              <Stack direction="column" spacing={2} mb={4}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={{ xs: 1.5, sm: 3 }}>
+                <MotionBox variants={fadeInUpVariants} sx={{ flex: 1, minWidth: 0 }}>
                   <Typography
                     variant="h4"
                     fontWeight={700}
@@ -526,31 +509,6 @@ export const ArticlesAndQuotes = () => {
                     Words That Hit Different
                   </Typography>
                 </MotionBox>
-              </Stack>
-
-              {/* Description and Navigation in the same row */}
-              <MotionBox variants={fadeInUpVariants}>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  justifyContent="space-between"
-                  alignItems={{ xs: "stretch", sm: "flex-start" }}
-                  spacing={2}
-                  sx={{ mb: 4 }}
-                >
-                  {/* Description on the left */}
-                  <Typography
-                    sx={{
-                      color: "#444444",
-                      maxWidth: { xs: "100%", sm: "66.666%" },
-                      fontSize: 15,
-                      flex: { xs: "1 1 auto", sm: "0 0 66.666%" },
-                      fontWeight: 500,
-                    }}
-                  >
-                    Discover words of wisdom and inspiring thoughts on life, love and human connection. Little reminders that make you pause, reflect and see things differently.
-Read. Reflect. Share.
-                  </Typography>
-
                   <MotionButton
                     onClick={() => router.push("/quotes/")}
                     variant="default"
@@ -604,7 +562,12 @@ Read. Reflect. Share.
                     Find Your Words
                   </MotionButton>
                 </Stack>
-              </MotionBox>
+                <MotionBox variants={fadeInUpVariants} sx={{ width: "100%" }}>
+                  <Typography sx={{ color: "#444444", width: "100%", fontSize: 15, fontWeight: 500 }}>
+                    Discover words of wisdom and inspiring thoughts on life, love and human connection. Little reminders that make you pause, reflect and see things differently. Read. Reflect. Share.
+                  </Typography>
+                </MotionBox>
+              </Stack>
 
               {/* Quotes scroll container */}
               <Stack
@@ -618,7 +581,7 @@ Read. Reflect. Share.
                   scrollbarWidth: "none",
                 }}
               >
-                {quoteCards.map((quote, index) => {
+                {quoteCards.map(({ quote, category }, index) => {
                   return (
                     <motion.div
                       key={index}
@@ -636,7 +599,7 @@ Read. Reflect. Share.
                           p: 3,
                           borderRadius: 3,
                           background:
-                            quoteCategory?.cardBackground ||
+                            category.cardBackground ||
                             "linear-gradient(135deg, #1976d2, #42a5f5)",
                           color: "#F9F9F9",
                           boxShadow: "0px 6px 16px rgba(0,0,0,0.15)",

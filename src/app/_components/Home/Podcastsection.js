@@ -218,7 +218,8 @@ export default function PodcastSection({
               sx={{
                 display: "flex",
                 width: "100%",
-                justifyContent: { xs: "center", md: "flex-start" },
+                justifyContent: "flex-end",
+                mt: "auto",
               }}
             >
               <UnifiedButton
@@ -230,7 +231,7 @@ export default function PodcastSection({
                 }}
                 sx={{
                   ...s.viewAllButton,
-                  alignSelf: { xs: "center", md: "flex-start" },
+                  alignSelf: "flex-end",
 
                   // 👇 GRADIENT BORDER SETUP
                   position: "relative",

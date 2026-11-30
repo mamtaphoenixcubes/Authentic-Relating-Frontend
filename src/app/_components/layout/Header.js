@@ -149,7 +149,7 @@ export default function Header() {
             <img
               src="/logo/authenticrelatingcolor.png"
               alt="Authentic Relating"
-              className="h-[46px] lg:h-[69px] py-2 object-contain"
+              className="h-[46px] lg:h-[80px] py-2 object-contain"
             />
           </Link>
 

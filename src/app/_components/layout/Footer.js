@@ -90,7 +90,7 @@ export default function Footer() {
           <Typography sx={styles.heroQuote}>
             Together celebrating life, joy and connection
           </Typography>
-          <Typography sx={styles.heroAuthor}>— Amitabha Bhatia</Typography>
+          <Typography sx={styles.heroAuthor}>  Amitabha Bhatia</Typography>
         </Box>
       </Box>
 
