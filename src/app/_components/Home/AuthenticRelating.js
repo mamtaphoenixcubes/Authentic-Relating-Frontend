@@ -24,12 +24,13 @@ export const AuthenticRelating = () => {
       sx={{
         width: "100%",
 
+        // 👇 REDUCED TOP & BOTTOM PADDING HERE 👇
         py: {
-          xs: 6,
-          sm: 8,
-          md: 10,
-          lg: 12,
-          xl: 14,
+          xs: 3, // was 6
+          sm: 4, // was 8
+          md: 5, // was 10
+          lg: 6, // was 12
+          xl: 8, // was 14
         },
       }}
     >
@@ -283,8 +284,6 @@ export const AuthenticRelating = () => {
                     justifyContent: "center",
 
                     overflow: "hidden",
-
-            
 
                     position: "relative",
 
