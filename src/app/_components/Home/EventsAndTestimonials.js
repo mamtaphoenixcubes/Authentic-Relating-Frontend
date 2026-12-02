@@ -22,11 +22,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 import { useRouter } from "next/navigation";
 
@@ -356,6 +352,8 @@ export const EventsAndTestimonials = () => {
       <Box
         sx={{
           width: "100%",
+          height: { xs: 430, sm: 350, md: 320 },
+          boxSizing: "border-box",
           p: { xs: 2.5, sm: 3, md: 4 },
           borderRadius: "16px",
           color: "#fff",
@@ -372,6 +370,8 @@ export const EventsAndTestimonials = () => {
           position: "relative",
           overflow: "hidden",
           zIndex: 0,
+          display: "flex",
+          flexDirection: "column",
 
           // 👇 GRADIENT BORDER (105.94deg, #FFFFFF → #0077D1, 2px)
           "&::before": {
@@ -541,6 +541,7 @@ export const EventsAndTestimonials = () => {
           }}
           spacing={2}
           width="100%"
+          sx={{ mt: "auto" }}
         >
           {/* ==================================================
               READ MORE
@@ -1216,14 +1217,6 @@ export const EventsAndTestimonials = () => {
                     key={selectedDate}
                     spaceBetween={20}
                     slidesPerView={1}
-                    modules={[
-                      Navigation,
-                      Pagination,
-                    ]}
-                    navigation
-                    pagination={{
-                      clickable: true,
-                    }}
                     style={{
                       width: "100%",
                     }}
