@@ -16,6 +16,13 @@ import { getOfferings } from '../_lib/services/offeringsApi';
 // Import theme
 import { useTheme } from '@mui/material/styles';
 
+
+import colors from "../../../theme/colors";
+import typography from "../../../theme/typography";
+import theme from "../../../theme/theme";
+
+
+
 const MotionBox = motion(Box);
 
 const defaultOfferings = [
@@ -32,6 +39,13 @@ export default function OurSignatureOfferings() {
   const [loading, setLoading] = React.useState(false);
   const router = useRouter();
   const theme = useTheme();
+
+
+  
+  
+  const design = theme.custom.tenPrinciples;
+  const text = typography.tenPrinciples;
+  const color = colors.tenPrinciples;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -76,14 +90,14 @@ export default function OurSignatureOfferings() {
       sx={{
         width: '100%',
         // 👇 TOP GAP (kept normal) + BOTTOM GAP REDUCED (so next section sits closer)
-        pt: { xs: 2, sm: 2, md: 3, lg: 3, xl: 3 },
-        pb: { xs: 2, sm: 3, md: 3, lg: 4, xl: 4 },
+        pt: { xs: 3,  },
+        pb: { xs: 3, },
       }}
     >
       <SiteContainer
         sx={{
           width: '100%',
-          px: styles.container.paddingX,
+          py: { xs: 2 }
         }}
       >
         {/* Title with animation */}
@@ -102,7 +116,7 @@ export default function OurSignatureOfferings() {
               mb: styles.title.marginBottom,
             }}
           >
-            Our Signature Offerings
+            The Human School
           </Typography>
         </MotionBox>
 
@@ -115,15 +129,36 @@ export default function OurSignatureOfferings() {
         >
           <Typography
             textAlign="center"
+            // sx={{
+            //   maxWidth: styles.subtitle.maxWidth,
+            //   mx: styles.subtitle.marginX,
+            //   mb: styles.subtitle.marginBottom,
+            //   color: styles.subtitle.color,
+            //   px: styles.subtitle.paddingX,
+            // }}
             sx={{
-              maxWidth: styles.subtitle.maxWidth,
-              mx: styles.subtitle.marginX,
-              mb: styles.subtitle.marginBottom,
-              color: styles.subtitle.color,
-              px: styles.subtitle.paddingX,
+              ...text.description,
+              color: color.description,
+              lineHeight: 1.7,
+  letterSpacing: "0.3px",
+
+              maxWidth: {
+                xs: "100%",
+                md: "900px",
+                lg: "1100px",
+              },
+
+              mx: "auto",
+
+              mt: {
+                xs: 2,
+              },
             }}
           >
-            Morbi varius ornare ante non posuere. Morbi lacus lacus, auctor sit amet erat vitae, interdum semper leo.
+            It teaches us how to navigate relationships, communicate honestly, understand our emotions, listen deeply or express what we truly feel.
+Yet these are some of the most important skills we'll ever need.
+Welcome to a different kind of school. Explore courses designed to help you understand yourself, relate better with others and bring more awareness, courage and connection into everyday life.
+No grades. No exams. Just real learning for real life.
           </Typography>
         </MotionBox>
 
@@ -137,7 +172,9 @@ export default function OurSignatureOfferings() {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            my: styles.button.marginY,
+            mb:5,
+            mt:3
+            // my: styles.button.marginY,
           }}
         >
           <OffreingButton onClick={handleNavigateToOfferings}>

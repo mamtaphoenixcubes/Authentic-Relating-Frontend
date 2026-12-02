@@ -491,7 +491,7 @@ export const AuthenticRelatingSection = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            mb: { xs: 5, md: 8 },
+            mb: { xs: 5},
             position: 'relative',
             overflow: 'hidden',
             isolation: 'isolate',

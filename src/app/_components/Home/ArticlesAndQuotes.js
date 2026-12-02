@@ -293,7 +293,7 @@ export const ArticlesAndQuotes = () => {
               <MotionBox variants={fadeInUpVariants} sx={{ mb: 4, width: "100%" }}>
                 <Typography
                   fontWeight={500}
-                  sx={{ color: "#444444", fontSize: { xs: "13px", sm: "14px", md: "15px" }, lineHeight: { xs: "1.5", sm: "1.5", md: "1.6" }, width: "100%" }}
+                  sx={{ color: "#444444", fontSize: { xs: "13px", sm: "14px", md: "17px" }, lineHeight: { xs: "1.5", sm: "1.5", md: "1.6" }, width: "100%" }}
                 >
                   Thoughts, stories and fresh perspectives on the wonderfully messy business of being human. Read. Reflect. Relate.
                 </Typography>
@@ -563,7 +563,7 @@ export const ArticlesAndQuotes = () => {
                   </MotionButton>
                 </Stack>
                 <MotionBox variants={fadeInUpVariants} sx={{ width: "100%" }}>
-                  <Typography sx={{ color: "#444444", width: "100%", fontSize: 15, fontWeight: 500 }}>
+                  <Typography sx={{ color: "#444444", width: "100%", fontSize: { xs: "13px", sm: "14px", md: "17px" }, fontWeight: 500 }}>
                     Discover words of wisdom and inspiring thoughts on life, love and human connection. Little reminders that make you pause, reflect and see things differently. Read. Reflect. Share.
                   </Typography>
                 </MotionBox>

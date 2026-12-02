@@ -853,9 +853,9 @@ export const EventsAndTestimonials = () => {
                   color: "#444444",
 
                   fontSize: {
-                    xs: 12,
-                    sm: 13,
-                    md: 14,
+                    xs: 13,
+                    sm: 14,
+                    md: 16,
                   },
 
                   lineHeight: 1.7,
@@ -877,7 +877,7 @@ export const EventsAndTestimonials = () => {
                 variant="glass"
                 sx={{
                   mt: "auto",
-                  width: { xs: '100%', sm: 'auto' },
+                  width: { xs: "100%", sm: "220px", md: "240px" },
                   borderRadius: '11px',
                   background: 'rgb(130, 180, 226)',
                   border: 'none !important',
