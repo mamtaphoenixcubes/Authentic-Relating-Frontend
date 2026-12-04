@@ -7,19 +7,17 @@ import axiosInstance from '@/lib/axios';
 
 import Section from '../../_components/common/Section';
 import SiteContainer from '../../_components/common/SiteContainer';
-// import SectionHeader from '@/components/SectionHeader'; // optional — see note below
 
 export default function AncientOriginsSection() {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.only('xs'));
 
-  // ✅ read from theme.custom.ancientOrigins
   const styles = theme?.custom?.ancientOrigins ?? {};
 
   const [circles, setCircles] = useState([]);
   const [xsGroupIndex, setXsGroupIndex] = useState(0);
 
-  // ── fetch ──────────────────────────────────────────────────
+  // FETCH CIRCLES
   useEffect(() => {
     const fetchCircles = async () => {
       try {
@@ -27,55 +25,66 @@ export default function AncientOriginsSection() {
           '/frontendApis/getAllDetailsRelatingCircle',
           { params: { size: 20, page: 0, search: '' } }
         );
-        const apiCircles = (res?.data?.detailsOfRelatingCircles || []).sort(
-          (a, b) => a.index_position - b.index_position
-        );
+
+        const apiCircles = (
+          res?.data?.detailsOfRelatingCircles || []
+        ).sort((a, b) => a.index_position - b.index_position);
+
         setCircles(apiCircles);
       } catch (error) {
         console.error('API error:', error);
       }
     };
+
     fetchCircles();
   }, []);
 
-  // ── xs grouping ────────────────────────────────────────────
+  // XS GROUPING
   const xsGroups = [];
+
   for (let i = 0; i < circles.length; i += 2) {
     xsGroups.push(circles.slice(i, i + 2));
   }
 
+  // XS AUTO SLIDER
   useEffect(() => {
     if (!isXs || xsGroups.length === 0) return;
+
     const timer = setInterval(() => {
       setXsGroupIndex((prev) => (prev + 1) % xsGroups.length);
     }, 2700);
+
     return () => clearInterval(timer);
   }, [isXs, xsGroups.length]);
 
-  // ── split into rows ────────────────────────────────────────
+  // ROW CONFIGURATION
   const rowConfig = styles.rowConfig || [4, 3, 4];
   const borderColors = styles.borderColors || [];
   const borderFallback = styles.borderFallback || '#53D2DB';
 
   const rows = [];
   let idx = 0;
+
   for (const count of rowConfig) {
     rows.push(circles.slice(idx, idx + count));
     idx += count;
   }
 
-  // Guard against theme not loaded yet
   if (!styles.rowsWrapper) return null;
 
+  // CIRCLE COLORS
+  const circleBackground = '#4444441A';
+  const circleText = '#000000';
+
   return (
-    // 👇 Added pb override to reduce ONLY the bottom gap
-    <Section sx={{ ...styles.container, pb: { xs: 2, md: 5, lg: 3 } }}>
+    <Section
+      sx={{
+        ...styles.container,
+        pb: { xs: 2, md: 5, lg: 3 },
+      }}
+    >
       <SiteContainer>
-        {/* ── HEADER BANNER ─────────────────────────────────────────
-            SectionHeader primitive doesn't support a gradient banner,
-            so we keep the banner Box but move the title text into it.
-            If you'd rather use SectionHeader, see the commented block
-            below. */}
+        {/* HEADER BANNER */}
         <motion.div
           initial={{ y: -30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -89,19 +98,7 @@ export default function AncientOriginsSection() {
           </Box>
         </motion.div>
 
-        {/* Optional: if you want SectionHeader semantics, swap the block above for:
-            <SectionHeader
-              title="Ancient Origins: A Universal Human Tradition"
-              align="center"
-              sx={{
-                ...styles.headerWrapper,
-                mb: 0,
-                '& .MuiTypography-root': styles.headerTitle,
-              }}
-            />
-        */}
-
-        {/* ── MAIN CARD ─────────────────────────────────────────── */}
+        {/* MAIN CARD */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
@@ -110,10 +107,11 @@ export default function AncientOriginsSection() {
         >
           <Box sx={styles.card}>
             <Typography sx={styles.cardTitle}>
-              Relating Circles have long been central to <br /> human connection:
+              Relating Circles have long been central to <br />
+              human connection:
             </Typography>
 
-            {/* SM+ oscillating rows */}
+            {/* DESKTOP / TABLET ROWS */}
             <Box sx={styles.rowsWrapper}>
               {rows.map((rowItems, rowIndex) => (
                 <motion.div
@@ -131,6 +129,7 @@ export default function AncientOriginsSection() {
                         rowConfig
                           .slice(0, rowIndex)
                           .reduce((a, b) => a + b, 0) + itemIndex;
+
                       const borderColor =
                         borderColors[globalIndex] || borderFallback;
 
@@ -148,14 +147,27 @@ export default function AncientOriginsSection() {
                           <Box
                             sx={{
                               ...styles.circle,
+                              background: circleBackground,
+                              backgroundColor: circleBackground,
                               border: `5px solid ${borderColor}`,
                             }}
                           >
                             <Box sx={styles.circleContent}>
-                              <Typography sx={styles.circleTitle}>
+                              <Typography
+                                sx={{
+                                  ...styles.circleTitle,
+                                  color: circleText,
+                                }}
+                              >
                                 {item.title}
                               </Typography>
-                              <Typography sx={styles.circleDescription}>
+
+                              <Typography
+                                sx={{
+                                  ...styles.circleDescription,
+                                  color: circleText,
+                                }}
+                              >
                                 <span
                                   dangerouslySetInnerHTML={{
                                     __html: item.description,
@@ -172,7 +184,7 @@ export default function AncientOriginsSection() {
               ))}
             </Box>
 
-            {/* XS carousel */}
+            {/* XS MOBILE CAROUSEL */}
             <Box sx={styles.xsCarouselWrapper}>
               <AnimatePresence mode="wait">
                 <motion.div
@@ -180,26 +192,44 @@ export default function AncientOriginsSection() {
                   initial={{ x: 200, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: 200, opacity: 0 }}
-                  transition={{ duration: 0.55, ease: 'easeInOut' }}
+                  transition={{
+                    duration: 0.55,
+                    ease: 'easeInOut',
+                  }}
                   style={styles.xsCarouselSlide}
                 >
                   {xsGroups[xsGroupIndex]?.map((item, i) => {
                     const globalIndex = xsGroupIndex * 2 + i;
+
                     const borderColor =
                       borderColors[globalIndex] || borderFallback;
+
                     return (
                       <Box
                         key={i}
                         sx={{
                           ...styles.xsCircle,
+                          background: circleBackground,
+                          backgroundColor: circleBackground,
                           border: `5px solid ${borderColor}`,
                         }}
                       >
                         <Box sx={{ textAlign: 'left' }}>
-                          <Typography sx={styles.xsCircleTitle}>
+                          <Typography
+                            sx={{
+                              ...styles.xsCircleTitle,
+                              color: circleText,
+                            }}
+                          >
                             {item.title}
                           </Typography>
-                          <Typography sx={styles.xsCircleDescription}>
+
+                          <Typography
+                            sx={{
+                              ...styles.xsCircleDescription,
+                              color: circleText,
+                            }}
+                          >
                             <span
                               dangerouslySetInnerHTML={{
                                 __html: item.description,
@@ -214,7 +244,7 @@ export default function AncientOriginsSection() {
               </AnimatePresence>
             </Box>
 
-            {/* XS dots */}
+            {/* XS DOTS */}
             <Box sx={styles.dotsWrapper}>
               {xsGroups.map((_, i) => (
                 <Box

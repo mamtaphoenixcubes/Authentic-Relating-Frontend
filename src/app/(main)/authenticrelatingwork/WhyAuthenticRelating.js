@@ -92,11 +92,11 @@ export default function WhyAuthenticRelating() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.7 }}
-                    sx={{ 
+                    sx={{
                         ...styles.wrapper,
                         mt: 0, // 👈 Removes top gap inside the section
                         mb: 0,  // 👈 Removes bottom gap inside the section
-                        border:" 2px solid #FFFFFF"
+                        border: " 2px solid #FFFFFF"
                     }}
                 >
                     {/* Heading */}
@@ -157,13 +157,15 @@ export default function WhyAuthenticRelating() {
                                                 style={styles.cardImage}
                                             />
                                         </MotionBox>
-
                                         <MotionTypography
                                             initial={{ opacity: 0, y: 10 }}
                                             whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true }}
                                             transition={{ duration: 0.4, delay: index * 0.1 + 0.4 }}
-                                            sx={styles.cardTitle}
+                                            sx={{
+                                                ...styles.cardTitle,
+                                                mb: 2,
+                                            }}
                                         >
                                             {item.title}
                                         </MotionTypography>
@@ -191,7 +193,7 @@ export default function WhyAuthenticRelating() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    sx={styles.splitSection}
+                    sx={styles.splitSection}   // 👈 now has display:flex + alignItems:center
                 >
                     {/* LEFT IMAGE */}
                     <MotionBox
@@ -219,7 +221,7 @@ export default function WhyAuthenticRelating() {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
-                        sx={{...styles.splitText,mt:10}}
+                        sx={styles.splitText}      // 👈 removed mt:10 so centering works
                     >
                         <Grid item xs={styles.splitGridItem.xs} md={styles.splitGridItem.md}>
                             <MotionTypography

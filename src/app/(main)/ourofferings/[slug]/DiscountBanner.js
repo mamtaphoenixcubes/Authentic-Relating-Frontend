@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Box, Typography } from '@mui/material';
@@ -17,8 +18,8 @@ export default function DiscountBannerCourse() {
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.7, ease: "easeOut", delay: 0.1 }
     }
@@ -26,8 +27,8 @@ export default function DiscountBannerCourse() {
 
   const fadeInRight = {
     hidden: { opacity: 0, x: 40 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       x: 0,
       transition: { duration: 0.7, ease: "easeOut" }
     }
@@ -35,8 +36,8 @@ export default function DiscountBannerCourse() {
 
   const scaleIn = {
     hidden: { opacity: 0, scale: 0.85 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       scale: 1,
       transition: { duration: 0.6, ease: "easeOut" }
     }
@@ -52,51 +53,82 @@ export default function DiscountBannerCourse() {
 
   const buttonAnimation = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.5, ease: "easeOut", delay: 0.4 }
     }
   };
 
   return (
-    <Section>
+    <Section
+      sx={{
+        pt: { xs: 5, sm: 0, md: 5, lg: 8 },
+        pb: { xs: 3, sm: 2, md: 5, lg: 8 },
+      }}
+    >
       <SiteContainer>
-        <Box sx={styles.container}>
-          <Box sx={styles.banner}>
-            {/* CONTENT */}
-            <Box sx={styles.content}>
-              <Typography sx={styles.subtitle}>
-                Login to Avail
-              </Typography>
 
-              <Typography sx={styles.title}>
-                Discount Offers
-              </Typography>
+        {/* DISCOUNT BANNER */}
+        <Box
+          sx={{
+            ...styles.banner,
+            position: 'relative',
+            borderRadius: '43px',
+            border: '2px solid transparent',
 
-              <Typography sx={styles.description}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Aenean sed urna elit. Donec imperdiet ante sit amet nibh laoreet,
-                et efficitur tortor ullamcorper.
-              </Typography>
+            // Gradient Border
+            background: `
+              linear-gradient(105.94deg, #FFC05D, #FFD078) padding-box,
+              linear-gradient(105.94deg, #FFFFFF 2.2%, #999999 100%) border-box
+            `,
 
-              <EventButton
-                variant="default"
-                sx={styles.button}
-              >
-                Sign up now
-              </EventButton>
-            </Box>
+            boxSizing: 'border-box',
+            outline: 'none',
+          }}
+        >
+          {/* CONTENT */}
+          <Box sx={styles.content}>
+            <Typography sx={styles.subtitle}>
+              Login to Avail
+            </Typography>
 
-            {/* IMAGE */}
-            <Box
-              component="img"
-              src="/discount.png"
-              alt="Discount"
-              sx={styles.image}
-            />
+            <Typography sx={styles.title}>
+              Discount Offers
+            </Typography>
+
+            <Typography
+              sx={{
+                ...styles.description,
+                fontFamily: '"Red Hat Display", sans-serif',
+                fontWeight: 400,
+                fontStyle: 'normal',
+              }}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Aenean sed urna elit. Donec imperdiet ante sit amet nibh laoreet,
+              et efficitur tortor ullamcorper.
+            </Typography>
+            <EventButton
+              variant="default"
+              sx={{
+                ...styles.button,
+                color: '#F9F9F9',
+              }}
+            >
+              Sign up now
+            </EventButton>
           </Box>
+
+          {/* IMAGE */}
+          <Box
+            component="img"
+            src="/discount.png"
+            alt="Discount"
+            sx={styles.image}
+          />
         </Box>
+
       </SiteContainer>
     </Section>
   );

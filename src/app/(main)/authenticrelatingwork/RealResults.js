@@ -282,13 +282,34 @@ export const RealResults = () => {
             </SiteContainer>
 
             {/* ================= CTA BANNER ================= */}
-            <SiteContainer sx={{ ...styles.ctaContainer, mt: 5, mb: 5 }}>
+            {/* ================= CTA BANNER ================= */}
+            <SiteContainer sx={{ mt: 5, mb: 5 }}> {/* Keep container simple for margins */}
                 <MotionBox
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.7 }}
-                    sx={styles.ctaBanner}
+                    sx={{
+                        ...styles.ctaBanner, // Your orange background and padding
+                        position: 'relative',
+                        borderRadius: '18px', // Ensure this matches your design
+                        border: 'none',
+
+                        // 👇 Move the gradient border logic HERE, not on SiteContainer
+                        '&::before': {
+                            content: '""',
+                            position: 'absolute',
+                            inset: '-2px', // Adjust thickness (-2px creates 2px border)
+                            borderRadius: 2, // Needs to be slightly larger than inner radius
+                            padding: '2px',
+                            background: 'linear-gradient(105.94deg, #FFFFFF 2.2%, #b9b9b9 100%)',
+                            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                            WebkitMaskComposite: 'xor',
+                            maskComposite: 'exclude',
+                            pointerEvents: 'none',
+                            zIndex: 1,
+                        },
+                    }}
                 >
                     <Box sx={styles.ctaInner}>
                         <MotionTypography
@@ -324,23 +345,19 @@ export const RealResults = () => {
                             it's the heart of how we do business.
                         </MotionTypography>
 
-                        {/* 👇 CTA Button — Orange gradient preserved */}
+                        {/* CTA Button */}
                         <MotionEventButton
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.4, delay: 0.4 }}
-                            onClick={() => {
-                                // Add navigation / action here
-                            }}
+                            onClick={() => { }}
                             variant="offering"
                             size="large"
                             sx={{
-                                // 👇 Center on xs/sm, Left on md/lg/xl 👇
                                 display: 'block',
                                 mx: { xs: 'auto', md: 0 },
-                                ml: { md: 0 }, // Explicitly force left margin to 0 on md and up
-
+                                ml: { md: 0 },
                                 width: {
                                     xs: '150px',
                                     sm: '300px',
@@ -352,11 +369,8 @@ export const RealResults = () => {
                                 fontSize: '18px',
                                 fontFamily: '"Red Hat Display", sans-serif',
                                 fontWeight: 600,
-
-                                /* 👇 Orange gradient override */
                                 background: 'linear-gradient(135deg, #F37A60, #E4452F)',
                                 boxShadow: '0px 10px 25px rgba(0,0,0,0.25)',
-
                                 "&:hover": {
                                     background: 'linear-gradient(135deg, #E96A4F, #D93C2A)',
                                     transform: 'translateY(-2px)',

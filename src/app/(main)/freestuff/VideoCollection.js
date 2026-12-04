@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -72,7 +71,8 @@ export default function VideoCollection() {
   const closeHoverBackground =
     colors.gifts?.closeHoverBackground || 'rgba(255,255,255,0.2)';
 
-  const [visibleVideos, setVisibleVideos] = useState(8);
+  // Initially show 3 videos
+  const [visibleVideos, setVisibleVideos] = useState(3);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const [collections, setCollections] = useState([]);
@@ -87,9 +87,10 @@ export default function VideoCollection() {
       )
     : collections;
 
+  // Read more / Show less
   const toggleVideos = () => {
     if (isExpanded) {
-      setVisibleVideos(8);
+      setVisibleVideos(3);
     } else {
       setVisibleVideos(filteredCollections.length);
     }
@@ -97,6 +98,7 @@ export default function VideoCollection() {
     setIsExpanded((prev) => !prev);
   };
 
+  // Fetch video collections
   useEffect(() => {
     const fetchCollections = async () => {
       try {
@@ -149,17 +151,20 @@ export default function VideoCollection() {
     fetchCollections();
   }, []);
 
+  // Reset to 3 videos on category change
   useEffect(() => {
-    setVisibleVideos(8);
+    setVisibleVideos(3);
     setIsExpanded(false);
   }, [selectedCategory]);
 
+  // Video URL
   const getVideoUrl = (video) => {
     if (!video?.file_url) return null;
 
     return `${process.env.NEXT_PUBLIC_API_URL}/${video.file_url}`;
   };
 
+  // Thumbnail URL
   const getThumbnailUrl = (video) => {
     if (!video?.thumbnail) return null;
 
@@ -168,12 +173,14 @@ export default function VideoCollection() {
     )}`;
   };
 
+  // Open video modal
   const openVideo = (video) => {
     const url = getVideoUrl(video);
 
     if (url) setVideoUrl(url);
   };
 
+  // Close video modal
   const closeVideo = () => setVideoUrl(null);
 
   return (
@@ -220,6 +227,7 @@ export default function VideoCollection() {
             </Typography>
           </motion.div>
 
+          {/* DESCRIPTION */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -264,7 +272,7 @@ export default function VideoCollection() {
               sx={{
                 display: { xs: 'none', sm: 'flex' },
                 width: {
-                  sm: '260px',
+                  sm: '220px',
                   md: '265px',
                 },
                 flexShrink: 0,
@@ -285,9 +293,7 @@ export default function VideoCollection() {
                     }}
                   >
                     <Button
-                      onClick={() =>
-                        setSelectedCategory(cat._id)
-                      }
+                      onClick={() => setSelectedCategory(cat._id)}
                       fullWidth
                       sx={{
                         height: 42,
@@ -296,26 +302,15 @@ export default function VideoCollection() {
                         textTransform: 'none',
                         fontFamily,
                         fontWeight: isActive ? bold : medium,
-                        background: isActive
-                          ? gradient
-                          : '#FFFFFF',
-                        color: isActive
-                          ? textLight
-                          : cardTitleColor,
+                        background: isActive ? gradient : '#FFFFFF',
+                        color: isActive ? textLight : cardTitleColor,
                         border: '2px solid #FFFFFF',
-                        borderImage: 'none',
-                        backdropFilter:
-                          'blur(100.38603973388672px)',
-                        WebkitBackdropFilter:
-                          'blur(100.38603973388672px)',
                         boxShadow: isActive
                           ? '0px 4px 10px rgba(249, 166, 41, 0.3)'
                           : '0px 2.96px 5.4px 0.74px #0000001A',
                         transition: 'all 0.25s ease',
                         '&:hover': {
-                          background: isActive
-                            ? gradient
-                            : '#FAFAFA',
+                          background: isActive ? gradient : '#FAFAFA',
                           opacity: isActive ? 0.9 : 1,
                           transform: 'scale(1.02)',
                         },
@@ -350,8 +345,7 @@ export default function VideoCollection() {
                 }}
               >
                 {categories.map((cat, index) => {
-                  const isActive =
-                    cat._id === selectedCategory;
+                  const isActive = cat._id === selectedCategory;
 
                   return (
                     <motion.div
@@ -366,24 +360,16 @@ export default function VideoCollection() {
                     >
                       <Chip
                         label={cat.title}
-                        onClick={() =>
-                          setSelectedCategory(cat._id)
-                        }
+                        onClick={() => setSelectedCategory(cat._id)}
                         size="small"
                         sx={{
                           borderRadius: 4,
                           fontFamily,
                           fontSize: 13,
                           fontWeight: isActive ? bold : medium,
-                          background: isActive
-                            ? gradient
-                            : '#FFFFFF',
-                          color: isActive
-                            ? textLight
-                            : cardTitleColor,
-                          border: isActive
-                            ? 'none'
-                            : `1px solid ${border}`,
+                          background: isActive ? gradient : '#FFFFFF',
+                          color: isActive ? textLight : cardTitleColor,
+                          border: isActive ? 'none' : `1px solid ${border}`,
                           boxShadow: isActive
                             ? '0px 4px 10px rgba(249, 166, 41, 0.3)'
                             : '0px 2px 8px rgba(0, 0, 0, 0.04)',
@@ -391,9 +377,7 @@ export default function VideoCollection() {
                           height: 32,
                           minWidth: 110,
                           '&:hover': {
-                            background: isActive
-                              ? gradient
-                              : '#FAFAFA',
+                            background: isActive ? gradient : '#FAFAFA',
                           },
                           '& .MuiChip-label': {
                             px: 1,
@@ -408,10 +392,7 @@ export default function VideoCollection() {
               {/* MOBILE VIDEO CARDS */}
               <Box
                 sx={{
-                  display: {
-                    xs: 'block',
-                    sm: 'none',
-                  },
+                  display: { xs: 'block', sm: 'none' },
                 }}
               >
                 {filteredCollections
@@ -421,14 +402,8 @@ export default function VideoCollection() {
                       key={video._id || video.id || index}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{
-                        once: true,
-                        amount: 0.1,
-                      }}
-                      transition={{
-                        duration: 0.4,
-                        delay: 0.05,
-                      }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 0.4, delay: 0.05 }}
                     >
                       <Card
                         sx={{
@@ -479,8 +454,7 @@ export default function VideoCollection() {
                               position: 'absolute',
                               top: '50%',
                               left: '50%',
-                              transform:
-                                'translate(-50%, -50%)',
+                              transform: 'translate(-50%, -50%)',
                               bgcolor: 'rgba(0,0,0,0.5)',
                               color: '#FFFFFF',
                               width: 48,
@@ -497,9 +471,7 @@ export default function VideoCollection() {
                         <CardContent
                           sx={{
                             p: 0,
-                            '&:last-child': {
-                              pb: 0,
-                            },
+                            '&:last-child': { pb: 0 },
                             display: 'flex',
                             flexDirection: 'column',
                           }}
@@ -532,7 +504,7 @@ export default function VideoCollection() {
                               fontWeight: 400,
                               fontSize: '14px',
                               color: cardDescriptionColor,
-                              mb: 3,
+                              mb: 2,
                               textAlign: 'left',
                               lineHeight: 1.5,
                             }}
@@ -555,17 +527,10 @@ export default function VideoCollection() {
                               fontSize: '15px',
                               fontWeight: 500,
                               border: '2px solid #FFFFFF',
-                              backdropFilter:
-                                'blur(100.38603973388672px)',
-                              WebkitBackdropFilter:
-                                'blur(100.38603973388672px)',
-                              boxShadow:
-                                '0px 2.96px 5.4px 0.74px #0000001A',
+                              boxShadow: '0px 2.96px 5.4px 0.74px #0000001A',
                               '&:hover': {
                                 background: gradient,
                                 opacity: 0.9,
-                                boxShadow:
-                                  '0px 2.96px 5.4px 0.74px #0000001A',
                               },
                             }}
                           >
@@ -580,10 +545,7 @@ export default function VideoCollection() {
               {/* DESKTOP VIDEO GRID */}
               <Box
                 sx={{
-                  display: {
-                    xs: 'none',
-                    sm: 'grid',
-                  },
+                  display: { xs: 'none', sm: 'grid' },
                   gridTemplateColumns: {
                     sm: 'repeat(2, minmax(0, 1fr))',
                     md: 'repeat(3, minmax(0, 1fr))',
@@ -599,33 +561,18 @@ export default function VideoCollection() {
                   .map((video, index) => (
                     <motion.div
                       key={video._id || video.id || index}
-                      initial={{
-                        opacity: 0,
-                        scale: 0.9,
-                        y: 10,
-                      }}
-                      whileInView={{
-                        opacity: 1,
-                        scale: 1,
-                        y: 0,
-                      }}
-                      viewport={{
-                        once: true,
-                        amount: 0.1,
-                      }}
+                      initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       transition={{
                         duration: 0.4,
                         delay: 0.1 + (index % 3) * 0.08,
                       }}
                       whileHover={{
                         y: -4,
-                        transition: {
-                          duration: 0.2,
-                        },
+                        transition: { duration: 0.2 },
                       }}
-                      style={{
-                        height: '100%',
-                      }}
+                      style={{ height: '100%' }}
                     >
                       <Card
                         className="video-collection-card group"
@@ -680,8 +627,7 @@ export default function VideoCollection() {
                               position: 'absolute',
                               top: '50%',
                               left: '50%',
-                              transform:
-                                'translate(-50%, -50%)',
+                              transform: 'translate(-50%, -50%)',
                               bgcolor: 'rgba(0,0,0,0.55)',
                               color: '#FFFFFF',
                               width: 48,
@@ -689,8 +635,7 @@ export default function VideoCollection() {
                               transition: 'all 0.2s ease',
                               '&:hover': {
                                 bgcolor: 'rgba(0,0,0,0.8)',
-                                transform:
-                                  'translate(-50%, -50%) scale(1.05)',
+                                transform: 'translate(-50%, -50%) scale(1.05)',
                               },
                             }}
                           >
@@ -701,9 +646,7 @@ export default function VideoCollection() {
                         <CardContent
                           sx={{
                             p: 0,
-                            '&:last-child': {
-                              pb: 0,
-                            },
+                            '&:last-child': { pb: 0 },
                             flexGrow: 1,
                             display: 'flex',
                             flexDirection: 'column',
@@ -763,17 +706,10 @@ export default function VideoCollection() {
                               fontSize: '15px',
                               fontWeight: 500,
                               border: '2px solid #FFFFFF',
-                              backdropFilter:
-                                'blur(100.38603973388672px)',
-                              WebkitBackdropFilter:
-                                'blur(100.38603973388672px)',
-                              boxShadow:
-                                '0px 2.96px 5.4px 0.74px #0000001A',
+                              boxShadow: '0px 2.96px 5.4px 0.74px #0000001A',
                               '&:hover': {
                                 background: gradient,
                                 opacity: 0.9,
-                                boxShadow:
-                                  '0px 2.96px 5.4px 0.74px #0000001A',
                               },
                             }}
                           >
@@ -786,53 +722,58 @@ export default function VideoCollection() {
               </Box>
 
               {/* READ MORE / SHOW LESS */}
-              {filteredCollections.length > 8 && (
+              {filteredCollections.length > 3 && (
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: 0.3,
-                  }}
+                  transition={{ duration: 0.4 }}
                 >
                   <Box
                     sx={{
                       display: 'flex',
                       justifyContent: 'center',
+                      alignItems: 'center',
                       mt: 4,
                     }}
                   >
-                    <Typography
-                      component="span"
+                    <Button
                       onClick={toggleVideos}
                       sx={{
-                        textTransform: 'none',
                         fontFamily,
-                        color: titleColor,
-                        cursor: 'pointer',
                         fontSize: 14,
-                        fontWeight: bold,
-                        textDecoration: 'underline',
-                        textUnderlineOffset: '4px',
-                        userSelect: 'none',
+                        fontWeight: semibold,
+                        color: textLight,
+                        letterSpacing: 0.3,
+                        textTransform: 'none',
+                        px: 3,
+                        py: 1.2,
+                        minWidth: 130,
+                        borderRadius: '8px',
+                        background: gradient,
+                        border: '2px solid #FFFFFF',
+                        boxShadow:
+                          '0px 2.96px 5.4px 0.74px #0000001A',
+                        transition: 'all 0.25s ease',
+
                         '&:hover': {
-                          textDecoration: 'underline',
-                          textUnderlineOffset: '4px',
+                          background: gradient,
+                          opacity: 0.9,
+                          transform: 'translateY(-2px)',
+                          boxShadow:
+                            '0px 4px 10px rgba(249, 166, 41, 0.3)',
                         },
                       }}
                     >
-                      {isExpanded ? 'Show Less' : 'Read more'}
-                    </Typography>
+                      {isExpanded ? 'Show Less' : 'Read More'}
+                    </Button>
                   </Box>
                 </motion.div>
               )}
             </Box>
           </Box>
         </SiteContainer>
-        
       </Section>
-      
 
       {/* VIDEO MODAL */}
       {videoUrl && (
@@ -852,20 +793,9 @@ export default function VideoCollection() {
           }}
         >
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.92,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.3,
-              ease: 'easeOut',
-            }}
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             style={{
               width: '100%',
               maxWidth: 900,
@@ -881,6 +811,7 @@ export default function VideoCollection() {
                 }),
               }}
             >
+              {/* MODAL HEADER */}
               <Box
                 sx={{
                   ...(gifts.modalHeader || {}),
@@ -939,6 +870,7 @@ export default function VideoCollection() {
                 </IconButton>
               </Box>
 
+              {/* MODAL VIDEO */}
               <Box
                 sx={{
                   ...(gifts.modalBody || {}),
@@ -959,6 +891,7 @@ export default function VideoCollection() {
                 />
               </Box>
 
+              {/* MODAL FOOTER */}
               <Box
                 sx={{
                   px: 2.5,
@@ -996,7 +929,6 @@ export default function VideoCollection() {
           </motion.div>
         </Box>
       )}
-      
     </motion.div>
   );
 }

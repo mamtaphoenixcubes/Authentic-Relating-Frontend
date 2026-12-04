@@ -113,178 +113,150 @@ export default function ConnectionSection() {
 
     return (
         <SiteContainer sx={t.container}>
-
-
-            <motion.div {...t.motion.header}>
-                <Box
-                    sx={{
-                        ...t.headerWrapper,
-                        // Adds space below the entire header block before the list/grid starts
-                        mb: { xs: 4, md: 6 }
-                    }}
-                >
+            {/* ✅ MASTER WRAPPER: Ensures Header, List, and Grid share the exact same centered width */}
+            <Box
+                sx={{
+                    maxWidth: "1900px", // You can adjust this value (1100px, 1300px, etc.)
+                    width: "100%",
+                    mx: "auto",
+                    px: { xs: 2, sm: 1, md: 1, lg: 4 }, // Keeps content off the edges on smaller screens
+                }}
+            >
+                <motion.div {...t.motion.header}>
                     <Box
                         sx={{
-                            ...t.headerCenterBox,
-                            maxWidth: { xs: "100%", md: "80%", lg: "70%" },
-                            mx: "auto",
-                            // Adds gap between the text and the buttons on mobile/tablet
-                            mb: { xs: 3, md: 0 }
+                            ...t.headerWrapper,
+                            mb: { xs: 4, md: 6 }
                         }}
                     >
-                        <Typography sx={t.headerTitle}>
-                            Connection is the gateway. We offer the path.
-                        </Typography>
-                        <Typography sx={t.headerDescription}>
-                            From Authentic Relating Courses, Joy Labs, and workshops to trainings, relating circles and retreats — our offerings are designed to help you relate with more honesty, presence, and heart. Whether you’re just beginning or deepening your practice, there’s a space here for you to grow.
-                        </Typography>
-                    </Box>
-
-                    {/* TOGGLE BUTTONS */}
-                    <Box sx={t.toggleWrapper}>
-                        <Button
-                            onClick={() => setViewMode('list')}
-                            variant={viewMode === 'list' ? 'contained' : 'outlined'}
-                            startIcon={<ViewListIcon />}
-                            sx={t.toggleButton(viewMode === 'list')}
+                        <Box
+                            sx={{
+                                ...t.headerCenterBox,
+                                mx: "auto",
+                                mb: { xs: 3, md: 0 }
+                            }}
                         >
-                            List
-                        </Button>
-                        <Button
-                            onClick={() => setViewMode('grid')}
-                            variant={viewMode === 'grid' ? 'contained' : 'outlined'}
-                            startIcon={<GridViewIcon />}
-                            sx={t.toggleButton(viewMode === 'grid')}
-                        >
-                            Grid
-                        </Button>
+                            <Typography sx={t.headerTitle}>
+                                Connection is the gateway. We offer the path.
+                            </Typography>
+                            <Typography sx={t.headerDescription}>
+                                From Authentic Relating Courses, Joy Labs, and workshops to trainings, relating circles and retreats — our offerings are designed to help you relate with more honesty, presence, and heart. Whether you’re just beginning or deepening your practice, there’s a space here for you to grow.
+                            </Typography>
+                        </Box>
+
+                        {/* TOGGLE BUTTONS */}
+
+
+                        <Box sx={t.toggleWrapper}>
+                            <Button
+                                onClick={() => setViewMode('list')}
+                                variant={viewMode === 'list' ? 'contained' : 'outlined'}
+                                startIcon={<ViewListIcon />}
+                                sx={{
+                                    ...t.toggleButton(viewMode === 'list'),
+
+                                    fontFamily: '"DM Sans", sans-serif',
+                                    fontWeight: 400,
+                                    fontStyle: 'normal',
+
+                                    borderRadius: '10px',
+                                    border: '3px solid transparent',
+
+                                    background: viewMode === 'list'
+                                        ? 'linear-gradient(#3096E1, #3096E1) padding-box, linear-gradient(104.35deg, #FFFFFF 2.33%, #3096E1 100.06%) border-box'
+                                        : 'linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(122.64deg, rgba(68,68,68,0.1) 20.34%, rgba(68,68,68,0.01) 103.19%) border-box',
+
+                                    boxShadow: viewMode === 'list'
+                                        ? '0px 5px 12px rgba(48,150,225,0.25)'
+                                        : '0px 5px 12px rgba(0,0,0,0.10)',
+
+                                    '&:hover': {
+                                        background: viewMode === 'list'
+                                            ? 'linear-gradient(#3096E1, #3096E1) padding-box, linear-gradient(104.35deg, #FFFFFF 2.33%, #B5E1FF 100.06%) border-box'
+                                            : 'linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(122.64deg, rgba(68,68,68,0.1) 20.34%, rgba(68,68,68,0.01) 103.19%) border-box',
+
+                                        border: '3px solid transparent',
+                                    },
+                                }}
+                            >
+                                List
+                            </Button>
+
+                            <Button
+                                onClick={() => setViewMode('grid')}
+                                variant={viewMode === 'grid' ? 'contained' : 'outlined'}
+                                startIcon={<GridViewIcon />}
+                                sx={{
+                                    ...t.toggleButton(viewMode === 'grid'),
+
+                                    fontFamily: '"DM Sans", sans-serif',
+                                    fontWeight: 400,
+                                    fontStyle: 'normal',
+
+                                    borderRadius: '10px',
+                                    border: '3px solid transparent',
+
+                                    background: viewMode === 'grid'
+                                        ? 'linear-gradient(#3096E1, #3096E1) padding-box, linear-gradient(104.35deg, #FFFFFF 2.33%, #3096E1 100.06%) border-box'
+                                        : 'linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(122.64deg, rgba(68,68,68,0.1) 20.34%, rgba(68,68,68,0.01) 103.19%) border-box',
+
+                                    boxShadow: viewMode === 'grid'
+                                        ? '0px 5px 12px rgba(48,150,225,0.25)'
+                                        : '0px 5px 12px rgba(0,0,0,0.10)',
+
+                                    '&:hover': {
+                                        background: viewMode === 'grid'
+                                            ? 'linear-gradient(#3096E1, #3096E1) padding-box, linear-gradient(104.35deg, #FFFFFF 2.33%, #B5E1FF 100.06%) border-box'
+                                            : 'linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(122.64deg, rgba(68,68,68,0.1) 20.34%, rgba(68,68,68,0.01) 103.19%) border-box',
+
+                                        border: '3px solid transparent',
+                                    },
+                                }}
+                            >
+                                Grid
+                            </Button>
+                        </Box>
+
+
                     </Box>
-                </Box>
-            </motion.div>
+                </motion.div>
 
-            {/* LIST VIEW */}
-            {viewMode === 'list' && (
-                <Box>
-                    {/* Mobile list */}
-                    <Box sx={t.listViewMobile}>
-                        {loadingMore && (
-                            <Box sx={t.loadingMoreBox}>
-                                <Typography>Loading more...</Typography>
-                            </Box>
-                        )}
-                        {sections.map((section, index) => (
-                            <Box key={index} sx={t.mobileItem}>
-                                <motion.div {...t.motion.mobileImage}>
-                                    <Box sx={t.mobileImageBox}>
-                                        <Box
-                                            component="img"
-                                            src={`${process.env.NEXT_PUBLIC_API_URL}/${section.thumbnailImage}`}
-                                            alt={section.title}
-                                            sx={t.mobileImage}
-                                        />
-                                    </Box>
-                                </motion.div>
-
-                                <motion.div {...t.motion.mobileCard}>
-                                    <Box sx={t.mobileCard(section.gradient)}>
-                                        <Typography sx={t.mobileCardTitle}>
-                                            {section.title}
-                                        </Typography>
-                                        <Typography sx={t.mobileCardSubtitle}>
-                                            {section.subtitle}
-                                        </Typography>
-                                        <Typography
-                                            sx={t.mobileCardDescription}
-                                            dangerouslySetInnerHTML={{ __html: section.description }}
-                                        />
-                                        <Stack direction="row" spacing={2} sx={{ mt: 2, alignSelf: 'flex-start' }}>
-                                            <MotionButton
-                                                onClick={() => router.push(`/ourofferings/${section.offeringSlug}`)}
-                                                {...t.motion.buttonHover}
-                                                sx={t.readMoreButton(section.buttonColor)}
-                                            >
-                                                Read More
-                                            </MotionButton>
-                                            <MotionButton
-                                                {...t.motion.buttonHover}
-                                                sx={t.eventsButton}
-                                            >
-                                                Events
-                                            </MotionButton>
-                                        </Stack>
-                                    </Box>
-                                </motion.div>
-                            </Box>
-                        ))}
-                    </Box>
-
-                    {/* Desktop list */}
-                    <Box sx={t.listViewDesktop}>
-                        {loadingMore && (
-                            <Box sx={t.loadingMoreBox}>
-                                <Typography>Loading more...</Typography>
-                            </Box>
-                        )}
-                        {sections.map((section, index) => {
-                            const isEven = index % 2 === 0;
-                            return (
-                                <Box key={index} sx={t.desktopRow(isEven)}>
-                                    <motion.div
-                                        {...t.motion.desktopImage(isEven)}
-                                        style={{ width: '100%', height: '100%' }}
-                                    >
-                                        <Box sx={t.desktopImageBox(isEven)}>
+                {/* LIST VIEW */}
+                {viewMode === 'list' && (
+                    <Box>
+                        {/* Mobile list */}
+                        <Box sx={t.listViewMobile}>
+                            {loadingMore && (
+                                <Box sx={t.loadingMoreBox}>
+                                    <Typography>Loading more...</Typography>
+                                </Box>
+                            )}
+                            {sections.map((section, index) => (
+                                <Box key={index} sx={t.mobileItem}>
+                                    <motion.div {...t.motion.mobileImage}>
+                                        <Box sx={t.mobileImageBox}>
                                             <Box
                                                 component="img"
                                                 src={`${process.env.NEXT_PUBLIC_API_URL}/${section.thumbnailImage}`}
                                                 alt={section.title}
-                                                sx={t.desktopImage}
+                                                sx={t.mobileImage}
                                             />
                                         </Box>
                                     </motion.div>
 
-                                    <motion.div
-                                        {...t.motion.desktopCard(isEven)}
-                                        style={t.desktopCardWrapper(isEven)}
-                                    >
-                                        <Box
-                                            sx={{
-                                                ...t.desktopCard(section.gradient),
-                                                // ✅ grow with content
-                                                height: "auto",
-                                                minHeight: "400px",
-                                                // ✅ buttons below content
-                                                justifyContent: "flex-start",
-                                                gap: 2,
-                                            }}
-                                        >
-                                            <Box
-                                                sx={{
-                                                    ...t.desktopCardScroll,
-                                                    // ✅ size to content, shrink only if needed
-                                                    flex: "0 1 auto",
-                                                    // ✅ cap so extremely long text scrolls instead of stretching
-                                                    maxHeight: { xs: 220, sm: 260, md: 280, lg: 300 },
-                                                    overflowY: "auto",
-                                                }}
-                                            >
-                                                <Typography sx={t.cardTitle}>{section.title}</Typography>
-                                                <Typography sx={t.cardSubtitle}>{section.subtitle}</Typography>
-                                                <Typography
-                                                    sx={t.cardDescription}
-                                                    dangerouslySetInnerHTML={{ __html: section.description }}
-                                                />
-                                            </Box>
-
-                                            <Stack
-                                                {...t.buttonStack}
-                                                sx={{
-                                                    ...t.buttonStack?.sx,
-                                                    // ✅ sit right under text; pin to bottom only if spare space
-                                                    mt: 0,
-                                                    marginTop: "auto",
-                                                }}
-                                            >
+                                    <motion.div {...t.motion.mobileCard}>
+                                        <Box sx={t.mobileCard(section.gradient)}>
+                                            <Typography sx={t.mobileCardTitle}>
+                                                {section.title}
+                                            </Typography>
+                                            <Typography sx={t.mobileCardSubtitle}>
+                                                {section.subtitle}
+                                            </Typography>
+                                            <Typography
+                                                sx={t.mobileCardDescription}
+                                                dangerouslySetInnerHTML={{ __html: section.description }}
+                                            />
+                                            <Stack direction="row" spacing={2} sx={{ mt: 2, alignSelf: 'flex-start' }}>
                                                 <MotionButton
                                                     onClick={() => router.push(`/ourofferings/${section.offeringSlug}`)}
                                                     {...t.motion.buttonHover}
@@ -292,55 +264,166 @@ export default function ConnectionSection() {
                                                 >
                                                     Read More
                                                 </MotionButton>
-                                                <MotionButton {...t.motion.buttonHover} sx={t.eventsButton}>
+                                                <MotionButton
+                                                    {...t.motion.buttonHover}
+                                                    sx={t.eventsButton}
+                                                >
                                                     Events
                                                 </MotionButton>
                                             </Stack>
                                         </Box>
                                     </motion.div>
                                 </Box>
-                            );
-                        })}
+                            ))}
+                        </Box>
+
+                        {/* Desktop list */}
+                        <Box
+                            sx={{
+                                ...t.listViewDesktop,
+                                width: "100%",
+                                boxSizing: "border-box",
+                                overflow: "hidden",
+                                // Removed extra px padding here as master wrapper handles it
+                            }}
+                        >
+                            {loadingMore && (
+                                <Box sx={t.loadingMoreBox}>
+                                    <Typography>Loading more...</Typography>
+                                </Box>
+                            )}
+                            {sections.map((section, index) => {
+                                const isEven = index % 2 === 0;
+                                return (
+                                    <Box key={index} sx={t.desktopRow(isEven)}>
+                                        <motion.div
+                                            {...t.motion.desktopImage(isEven)}
+                                            style={{ width: '100%', height: '100%' }}
+                                        >
+                                            <Box sx={t.desktopImageBox(isEven)}>
+                                                <Box
+                                                    component="img"
+                                                    src={`${process.env.NEXT_PUBLIC_API_URL}/${section.thumbnailImage}`}
+                                                    alt={section.title}
+                                                    sx={t.desktopImage}
+                                                />
+                                            </Box>
+                                        </motion.div>
+
+                                        <motion.div
+                                            {...t.motion.desktopCard(isEven)}
+                                            style={t.desktopCardWrapper(isEven)}
+                                        >
+                                            <Box
+                                                sx={{
+                                                    ...t.desktopCard(section.gradient),
+                                                    height: "auto",
+                                                    minHeight: "400px",
+                                                    justifyContent: "flex-start",
+                                                    gap: 2,
+                                                }}
+                                            >
+                                                <Box
+                                                    sx={{
+                                                        ...t.desktopCardScroll,
+                                                        flex: "0 1 auto",
+                                                        maxHeight: { xs: 220, sm: 260, md: 280, lg: 300 },
+                                                        overflowY: "auto",
+                                                    }}
+                                                >
+                                                    <Typography sx={t.cardTitle}>{section.title}</Typography>
+                                                    <Typography sx={t.cardSubtitle}>{section.subtitle}</Typography>
+                                                    <Typography
+                                                        sx={t.cardDescription}
+                                                        dangerouslySetInnerHTML={{ __html: section.description }}
+                                                    />
+                                                </Box>
+
+                                                <Stack
+                                                    {...t.buttonStack}
+                                                    sx={{
+                                                        ...t.buttonStack?.sx,
+                                                        mt: 0,
+                                                        marginTop: "auto",
+                                                    }}
+                                                >
+                                                    <MotionButton
+                                                        onClick={() => router.push(`/ourofferings/${section.offeringSlug}`)}
+                                                        {...t.motion.buttonHover}
+                                                        sx={t.readMoreButton(section.buttonColor)}
+                                                    >
+                                                        Read More
+                                                    </MotionButton>
+                                                    <MotionButton {...t.motion.buttonHover} sx={t.eventsButton}>
+                                                        Events
+                                                    </MotionButton>
+                                                </Stack>
+                                            </Box>
+                                        </motion.div>
+                                    </Box>
+                                );
+                            })}
+                        </Box>
+
+                        <Box ref={loadMoreRef} sx={t.loadMoreSentinel} />
                     </Box>
+                )}
 
-                    <Box ref={loadMoreRef} sx={t.loadMoreSentinel} />
-                </Box>
-            )}
-
-            {/* GRID VIEW */}
-            {viewMode === 'grid' && (
-                <motion.div {...t.motion.gridSection}>
-                    <Box sx={t.gridWrapper}>
-                        <Grid container {...t.gridContainer}>
+                {/* GRID VIEW */}
+                {viewMode === 'grid' && (
+                    <Box sx={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                        <Grid
+                            container
+                            {...t.gridContainer}
+                            spacing={2}
+                            sx={{
+                                width: "100%",
+                                // Removed maxWidth and px constraints here because master wrapper handles it
+                                mx: "auto",
+                                justifyContent: "center",
+                                alignItems: "stretch",
+                                mt: { xs: 2, md: 4 }
+                            }}
+                        >
                             {sections.map((item, index) => (
                                 <Grid item key={index} {...t.gridItem}>
                                     <motion.div
                                         {...t.motion.gridItem(index)}
-                                        style={{ width: '100%', height: '100%' }}
+                                        style={{ width: "100%", height: "100%", display: 'flex' }}
                                     >
-                                        <Card sx={t.gridCard}>
+                                        <Card sx={{ ...t.gridCard, width: '100%' }}>
                                             <CardMedia
                                                 component="img"
                                                 image={`${process.env.NEXT_PUBLIC_API_URL}/${item.thumbnailImage}`}
                                                 alt={item.title}
                                                 sx={t.gridCardMedia}
                                             />
+
                                             <Box sx={t.gridCardContent(item.gradient)}>
                                                 <Typography sx={t.gridCardTitle}>
                                                     {item.title}
                                                 </Typography>
+
                                                 <Typography
                                                     sx={t.gridCardDescription}
-                                                    dangerouslySetInnerHTML={{ __html: item.description }}
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: item.description,
+                                                    }}
                                                 />
+
                                                 <Stack {...t.gridButtonStack}>
                                                     <MotionButton
-                                                        onClick={() => router.push(`/ourofferings/${item.offeringSlug}`)}
+                                                        onClick={() =>
+                                                            router.push(
+                                                                `/ourofferings/${item.offeringSlug}`
+                                                            )
+                                                        }
                                                         {...t.motion.gridButtonHover}
                                                         sx={t.gridReadMoreButton(item.color)}
                                                     >
                                                         Read More
                                                     </MotionButton>
+
                                                     <MotionButton
                                                         {...t.motion.gridButtonHover}
                                                         sx={t.gridEventsButton}
@@ -355,8 +438,9 @@ export default function ConnectionSection() {
                             ))}
                         </Grid>
 
-                        {viewMode === 'grid' && totalPages > 1 && (
-                            <Box sx={t.paginationWrapper}>
+                        {/* ✅ PAGINATION START */}
+                        {totalPages > 1 && (
+                            <Box sx={{ ...t.paginationWrapper, mt: 4 }}>
                                 <button
                                     onClick={() => fetchSections(Math.max(page - 1, 0))}
                                     disabled={page === 0}
@@ -386,9 +470,11 @@ export default function ConnectionSection() {
                                 </button>
                             </Box>
                         )}
+                        {/* ✅ PAGINATION END */}
+
                     </Box>
-                </motion.div>
-            )}
+                )}
+            </Box>
         </SiteContainer>
     );
 }

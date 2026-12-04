@@ -6440,7 +6440,7 @@ const theme = createTheme({
           fontSize: typography.relatingCircles.title.fontSize,
           lineHeight: typography.relatingCircles.title.lineHeight,
           letterSpacing: typography.relatingCircles.title.letterSpacing,
-          color: "#1A1A2E",
+          color: "#000000",
         },
         "& .section-description": {
           fontFamily: typography.relatingCircles.description.fontFamily,
@@ -8679,156 +8679,156 @@ const theme = createTheme({
     // =========================================================
     // AUTHENTIC RELATING HEADER SECTION
     // =========================================================
-    authenticRelatingHeader: {
-      // ---- Section wrapper (TOP & BOTTOM GAP) ----
-      section: {
-        textAlign: "center",
-        overflow: "hidden",
-        py: spacing.authenticRelatingHeader?.sectionPy || { xs: 4, md: 6 },
-      },
+      authenticRelatingHeader: {
+        // ---- Section wrapper (TOP & BOTTOM GAP) ----
+        section: {
+          textAlign: "center",
+          overflow: "hidden",
+          py: spacing.authenticRelatingHeader?.sectionPy || { xs: 4, md: 6 },
+        },
 
-      // ---- Main heading ----
-      heading: {
-        ...typography.authenticRelatingHeader?.heading,
-        color:
-          colors.authenticRelatingHeader?.headingColor || "#1d1d1d",
-        mb: spacing.authenticRelatingHeader?.headingMb || 3,
-      },
+        // ---- Main heading ----
+        heading: {
+          ...typography.authenticRelatingHeader?.heading,
+          color:
+            colors.authenticRelatingHeader?.headingColor || "#00000",
+          mb: spacing.authenticRelatingHeader?.headingMb || 3,
+        },
 
-      // ---- Subheading ----
-      subheading: {
-        ...typography.authenticRelatingHeader?.subheading,
-        color:
-          colors.authenticRelatingHeader?.subheadingColor || "#555",
-        mb: spacing.authenticRelatingHeader?.subheadingMb || 2,
-      },
+        // ---- Subheading ----
+        subheading: {
+          ...typography.authenticRelatingHeader?.subheading,
+          color:
+            colors.authenticRelatingHeader?.subheadingColor || "#555",
+          mb: spacing.authenticRelatingHeader?.subheadingMb || 2,
+        },
 
-      // ---- Services line ----
-      services: {
-        ...typography.authenticRelatingHeader?.services,
-        color:
-          colors.authenticRelatingHeader?.servicesColor || "#1d1d1d",
-      },
+        // ---- Services line ----
+        services: {
+          ...typography.authenticRelatingHeader?.services,
+          color:
+            colors.authenticRelatingHeader?.servicesColor || "#1d1d1d",
+        },
 
-      // ---- Grid ----
-      grid: {
-        container: {
-          spacing:
-            spacing.authenticRelatingHeader?.gridSpacing || {
-              xs: 2,
-              sm: 3,
-              md: 4,
+        // ---- Grid ----
+        grid: {
+          container: {
+            spacing:
+              spacing.authenticRelatingHeader?.gridSpacing || {
+                xs: 2,
+                sm: 3,
+                md: 4,
+              },
+            alignItems: "center",
+            justifyContent: "space-between",
+          },
+          my: spacing.authenticRelatingHeader?.gridMy || { xs: 4, md: 6 },
+        },
+
+        // ---- Mobile card wrapper ----
+        mobileCardWrapper: {
+          display: { xs: "flex", sm: "none" },
+          justifyContent: "center",
+          mb: spacing.authenticRelatingHeader?.mobileCardMb || 3,
+        },
+
+        // ---- Mobile card ----
+        mobileCard: {
+          borderRadius:
+            spacing.authenticRelatingHeader?.mobileCardBorderRadius || "12px",
+          backgroundColor:
+            colors.authenticRelatingHeader?.cardBg || "#6d6c6c",
+          width:
+            spacing.authenticRelatingHeader?.mobileCardWidth || {
+              xs: "280px",
             },
+          height:
+            spacing.authenticRelatingHeader?.mobileCardHeight || {
+              xs: "170px",
+            },
+        },
+
+        // ---- Image wrapper (shared) ----
+        imageWrapper: {
+          position: "relative",
+          width: "100%",
+          height: "100%",
+        },
+
+        // ---- Image element ----
+        image: {
+          objectFit: "cover",
+        },
+
+        // ---- Text column ----
+        textColumn: {
+          display: "flex",
+          flexDirection: "column",
+          alignItems: { xs: "center", sm: "flex-start" },
+          textAlign: { xs: "center", sm: "left" },
+          mx: "auto",
+          pr:
+            spacing.authenticRelatingHeader?.textColumnPaddingRight || {
+              sm: 2,
+              md: 3,
+            },
+        },
+
+        // ---- Text column title ----
+        textColumnTitle: {
+          ...typography.authenticRelatingHeader?.textColumnTitle,
+          color:
+            colors.authenticRelatingHeader?.textColumnTitleColor || "#1d1d1d",
+          mb: spacing.authenticRelatingHeader?.textColumnTitleMb || {
+            xs: 1.5,
+            md: 2,
+          },
+        },
+
+        // ---- Text column body ----
+        textColumnBody: {
+          ...typography.authenticRelatingHeader?.textColumnBody,
+          color:
+            colors.authenticRelatingHeader?.textColumnBodyColor || "#444",
+          mb: spacing.authenticRelatingHeader?.textColumnBodyMb || 2,
+          maxWidth:
+            spacing.authenticRelatingHeader?.textColumnBodyMaxWidth || {
+              xs: "100%",
+              sm: 400,
+              md: 566,
+            },
+        },
+
+        // ---- Desktop card wrapper ----
+        desktopCardWrapper: {
+          display: { xs: "none", sm: "flex" },
+          justifyContent: "center",
           alignItems: "center",
-          justifyContent: "space-between",
         },
-        my: spacing.authenticRelatingHeader?.gridMy || { xs: 4, md: 6 },
-      },
 
-      // ---- Mobile card wrapper ----
-      mobileCardWrapper: {
-        display: { xs: "flex", sm: "none" },
-        justifyContent: "center",
-        mb: spacing.authenticRelatingHeader?.mobileCardMb || 3,
-      },
-
-      // ---- Mobile card ----
-      mobileCard: {
-        borderRadius:
-          spacing.authenticRelatingHeader?.mobileCardBorderRadius || "12px",
-        backgroundColor:
-          colors.authenticRelatingHeader?.cardBg || "#6d6c6c",
-        width:
-          spacing.authenticRelatingHeader?.mobileCardWidth || {
-            xs: "280px",
-          },
-        height:
-          spacing.authenticRelatingHeader?.mobileCardHeight || {
-            xs: "170px",
-          },
-      },
-
-      // ---- Image wrapper (shared) ----
-      imageWrapper: {
-        position: "relative",
-        width: "100%",
-        height: "100%",
-      },
-
-      // ---- Image element ----
-      image: {
-        objectFit: "cover",
-      },
-
-      // ---- Text column ----
-      textColumn: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: { xs: "center", sm: "flex-start" },
-        textAlign: { xs: "center", sm: "left" },
-        mx: "auto",
-        pr:
-          spacing.authenticRelatingHeader?.textColumnPaddingRight || {
-            sm: 2,
-            md: 3,
-          },
-      },
-
-      // ---- Text column title ----
-      textColumnTitle: {
-        ...typography.authenticRelatingHeader?.textColumnTitle,
-        color:
-          colors.authenticRelatingHeader?.textColumnTitleColor || "#1d1d1d",
-        mb: spacing.authenticRelatingHeader?.textColumnTitleMb || {
-          xs: 1.5,
-          md: 2,
+        // ---- Desktop card ----
+        desktopCard: {
+          borderRadius:
+            spacing.authenticRelatingHeader?.desktopCardBorderRadius || "12px",
+          backgroundColor:
+            colors.authenticRelatingHeader?.cardBg || "#6d6c6c",
+          overflow: "hidden",
+          position: "relative",
+          width:
+            spacing.authenticRelatingHeader?.desktopCardWidth || {
+              xs: "280px",
+              sm: "300px",
+              md: "420px",
+              lg: "720px",
+            },
+          height:
+            spacing.authenticRelatingHeader?.desktopCardHeight || {
+              xs: "180px",
+              sm: "320px",
+              md: "520px",
+            },
         },
       },
-
-      // ---- Text column body ----
-      textColumnBody: {
-        ...typography.authenticRelatingHeader?.textColumnBody,
-        color:
-          colors.authenticRelatingHeader?.textColumnBodyColor || "#444",
-        mb: spacing.authenticRelatingHeader?.textColumnBodyMb || 2,
-        maxWidth:
-          spacing.authenticRelatingHeader?.textColumnBodyMaxWidth || {
-            xs: "100%",
-            sm: 400,
-            md: 566,
-          },
-      },
-
-      // ---- Desktop card wrapper ----
-      desktopCardWrapper: {
-        display: { xs: "none", sm: "flex" },
-        justifyContent: "center",
-        alignItems: "center",
-      },
-
-      // ---- Desktop card ----
-      desktopCard: {
-        borderRadius:
-          spacing.authenticRelatingHeader?.desktopCardBorderRadius || "12px",
-        backgroundColor:
-          colors.authenticRelatingHeader?.cardBg || "#6d6c6c",
-        overflow: "hidden",
-        position: "relative",
-        width:
-          spacing.authenticRelatingHeader?.desktopCardWidth || {
-            xs: "280px",
-            sm: "300px",
-            md: "420px",
-            lg: "720px",
-          },
-        height:
-          spacing.authenticRelatingHeader?.desktopCardHeight || {
-            xs: "180px",
-            sm: "320px",
-            md: "520px",
-          },
-      },
-    },
     // =========================================================
     // WHY AUTHENTIC RELATING SECTION
     // =========================================================
@@ -9549,7 +9549,9 @@ const theme = createTheme({
       container: {
         position: "relative",
         py: spacing.connectionSection.containerPy,
-        overflow: "hidden",
+        overflow: "visible",
+        width: "100%",
+        maxWidth: "100%",
       },
 
       // ---- Header wrapper ----
@@ -9672,8 +9674,15 @@ const theme = createTheme({
         position: "absolute",
         top: spacing.connectionSection.desktopCardTop,
         transform: "translateY(-50%)",
-        left: isEven ? 0 : "auto",
-        right: isEven ? "auto" : 0,
+
+        left: isEven
+          ? { sm: "2%", md: "5%", lg: "8%" }
+          : "auto",
+
+        right: isEven
+          ? "auto"
+          : { sm: "2%", md: "5%", lg: "8%" },
+
         zIndex: 2,
       }),
       desktopCard: (gradient) => ({

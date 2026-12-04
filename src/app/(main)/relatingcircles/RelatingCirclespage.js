@@ -19,7 +19,7 @@ export const RelatingCirclespage = () => {
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
     >
-      <Section sx={{ pb: { xs: 2,md: 5, lg: 10 } }}>
+      <Section sx={{ pb: { xs: 2, md: 5, lg: 10 } }}>
         <SiteContainer>
           <Grid container {...rc.grid}>
             {/* TEXT */}
@@ -37,7 +37,11 @@ export const RelatingCirclespage = () => {
                   }
                   subtitle="A relating circle is an intentional space where people gather to practice authentic relating engaging in deep listening, open-hearted communication, and presence. Rooted in ancient traditions, these circles foster trust, humility, and equality, creating a space where every voice matters."
                   align="left"
-                  sx={rc.header}
+                  sx={{
+                    ...rc.header,                      // keep existing layout
+                    color: "#000000",                  // <-- ADD THIS
+                    "& *": { color: "#000000" },       // <-- ADD THIS (forces title + subtitle)
+                  }}
                 />
               </Box>
             </Grid>

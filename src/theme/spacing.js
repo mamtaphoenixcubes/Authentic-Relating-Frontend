@@ -368,7 +368,7 @@ leadership: {
     textColumnOrder: { xs: 2, md: 1 },
     imageColumnOrder: { xs: 1, md: 2 },
     imageJustify: { xs: "center", sm: "flex-end" },
-    textBoxMaxWidth: 560,
+    textBoxMaxWidth: 890,
     textAlign: { xs: "center", sm: "left" },
     cardWidth: "100%",
     cardMaxWidth: { xs: 380, sm: 440, md: 800 },
@@ -411,8 +411,8 @@ leadership: {
     cardHeight: { xs: 320, sm: 380, md: 440, lg: 500 },
     cardRadius: { xs: "20px", md: "28px" },
     cardPaddingX: { xs: 3, sm: 5, md: 8 },
-    contentMaxWidth: { xs: "100%", sm: 560, md: 720 },
-    titleMb: { xs: 1.5, md: 2 },
+    contentMaxWidth: { xs: "100%", sm: 560, md: 750 },
+    titleMb: { xs: 3.5, md: 4 },
   },
 
   // =========================================================
@@ -527,20 +527,20 @@ leadership: {
     howWeWorkTitleMb: { xs: 4, md: 4 },
     howWeWorkTitlePt: { xs: 2, md: 5 },          // 👈 title top gap
     howWeWorkGridSpacing: { xs: 2, sm: 2, md: 3 },
-    cardHeight: { xs: 220, sm: 200, md: 230, lg: 280, xl: 300 },
+    cardHeight: { xs: 220, sm: 170, md: 200, lg: 260, xl: 270 },
     cardWidth: { xs: "100%", sm: "100%", md: "100%", lg: "100%", xl: "100%" },
     cardRadius: "20px",
     cardPadding: { xs: 2.5, sm: 2.5, md: 3.5 },
-    cardTitleMb: 2,
+    cardTitleMb: 0,
     coreWrapperPadding: { xs: 3, md: 5 },
     coreWrapperMy: { xs: 3, md: 5 },
-    coreWrapperRadius: 3,
+    coreWrapperRadius: "43px",
     coreWrapperGap: 5,
     coreMobileTitlePb: { xs: 3, md: 0 },         // 👈 mobile title block bottom gap
     pointsContainerRadius: 2,
     pointsContainerPadding: 3,
     pointsContainerGap: 2,
-    pointCardRadius: 2,
+    pointCardRadius: "10px",
     pointCardPadding: 2,
     pointBodyMt: 0.5,
     coreImageMt: 2,
@@ -590,9 +590,9 @@ leadership: {
 
     desktopListGap: { sm: 6, md: 8, lg: 10 },
     desktopRowHeight: { xs: 500, sm: 450, md: 490, lg: 540 },
-    desktopImageWidth: { xs: "100%", sm: "60%", md: "65%" },
-    desktopCardTop: "10%",
-    desktopCardWidth: { xs: "90%", sm: 312, md: 425, lg: 572, xl: 692 },
+    desktopImageWidth: { xs: "100%", sm: "60%", md: "60%", lg: "60%" },
+    desktopCardTop: {sm:"5%", md:"10%", lg:"10%"},
+    desktopCardWidth: { xs: "90%", sm: 312, md: 415, lg: 577, xl: 748 },
     desktopCardHeight: { xs: 320, sm: 390, md: 400, lg: 440 },
     desktopCardPadding: 4,
 
@@ -649,11 +649,11 @@ leadership: {
     cardTitleMb: 1,
     splitGap: { xs: 4, md: 10 },
     splitPy: { xs: 6, md: 10 },
-    splitImageHeight: { xs: "220px", sm: "490px", md: "420px", lg: "420px", xl: "460px" },
+    splitImageHeight: { xs: "220px", sm: "550px", md: "520px", lg: "550px", xl: "580px" },
     splitTitleMb: 2,
     splitBodyMb: 3,
     bulletStackSpacing: 2,
-    bulletGap: 2,                    // 👈 was 1.5 — slightly wider for bigger dot
+    bulletGap: 1,                    // 👈 was 1.5 — slightly wider for bigger dot
     bulletDotSize: 28,               // 👈 was 16 — matches Figma
     bulletDotBorder: "4px",          // 👈 was "3px" — matches Figma
     bulletDotMt: "2px",              // 👈 was "4px" — centers 28px dot with text
@@ -1030,7 +1030,7 @@ leadership: {
     textMaxWidth: 600,
     titleMb: 2,
     titleFontSize: { xs: "26px", md: "36px" },
-    bodyFontSize: { xs: "14px", md: "16px" },
+    bodyFontSize: { xs: "14px", md: "16p       x" },
     bodyLineHeight: { xs: "22px", md: "26px" },
   },
 

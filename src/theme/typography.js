@@ -161,7 +161,7 @@ const typography = {
     },
     ctaBody: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 300,
+      fontWeight: 400,
       fontSize: { xs: 16, sm: 18, md: 18, lg: 20 },
       lineHeight: "28.8px",
       letterSpacing: "0%",
@@ -207,7 +207,7 @@ const typography = {
     personName: {
       fontFamily: '"Red Hat Display", sans-serif',
       fontWeight: 700,
-      fontSize: { xs: "19px", sm: "16px", md: "16px", lg: "17px", xl: "18px" },
+      fontSize: { xs: "19px", sm: "16px", md: "16px", lg: "17px", xl: "20px" },
       lineHeight: "120%",
     },
     personRole: {
@@ -489,8 +489,8 @@ const typography = {
   ancientOrigins: {
     headerTitle: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 600,
-      fontSize: { xs: 12, sm: 24, md: 40 },
+      fontWeight: 700,
+      fontSize: { xs: 12, sm: 24, md: 30, lg: 36, xl: 40 },
       lineHeight: "100%",
       letterSpacing: "0%",
       textAlign: "center",
@@ -544,7 +544,7 @@ const typography = {
     },
     description: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 400,
+      fontWeight: 500,
       fontSize: { xs: 14, sm: 15, md: 16 },
       lineHeight: "28.8px",
       letterSpacing: "0%",
@@ -803,7 +803,7 @@ const typography = {
     },
     heroBody: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 400,
+      fontWeight: 500,
       fontSize: { xs: 13, md: 14 },
       lineHeight: "180%",
       letterSpacing: "0%",
@@ -822,7 +822,7 @@ const typography = {
     howWeWorkCardTitle: {
       fontFamily: '"Red Hat Display", sans-serif',
       fontWeight: 700,
-      fontSize: { xs: 16, sm: 18, md: 20, lg: 24, xl: 28 },
+      fontSize: { xs: 16, sm: 13, md: 18, lg: 24, xl: 28 },
       lineHeight: "100%",
       letterSpacing: "0%",
       textAlign: "center",
@@ -2123,9 +2123,11 @@ const typography = {
     },
     listCardDescription: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 300,
+      fontWeight: 400,
+      color: "#F9F9F9",
       fontSize: { xs: "10px", sm: "14px", md: "16px", lg: "18px" },
-      lineHeight: { sm: 1.3, md: 1.6 },
+      lineHeight: "28.8px",
+      letterSpacing: "0%",
     },
 
     // Mobile card
@@ -2160,7 +2162,8 @@ const typography = {
     },
     gridCardDescription: {
       fontFamily: '"Red Hat Display", sans-serif',
-      fontWeight: 400,
+      fontWeight: 500,
+      color: "#F9F9F9",
       fontSize: { xs: "11px", sm: "12px", md: "13px", lg: "14px" },
       lineHeight: 1.6,
     },

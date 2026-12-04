@@ -12,12 +12,13 @@ export default function SiteContainer({
       className={`site-container ${className}`}
       sx={{
         width: "100%",
+        // 👇 UPDATED: New wider global maximums
         maxWidth: {
           xs: "100%",
           sm: "100%",
-          md: "1200px",
-          lg: "1360px",
-          xl: "1640px",
+          md: "950px",
+          lg: "1400px",
+          xl: "1700px",
         },
         mx: "auto",
         // px: {

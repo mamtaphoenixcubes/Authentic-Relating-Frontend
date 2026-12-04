@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 
 export const SpeakingMediaKitHero = () => {
     return (
-        <Box className="mb-2 sm:mb-4 md:mb-6">
+        <Box className="mb-2 sm:mb-4 md:mb-0">
             
             <motion.div
                 initial={{ opacity: 0, y: 40 }}

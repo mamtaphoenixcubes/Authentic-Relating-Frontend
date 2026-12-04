@@ -230,6 +230,8 @@ export default function BookGrid() {
             <Section sx={{ pb: { xs: 2, sm: 3, md: 4 } }}>
                 <SiteContainer maxWidth="1600px">
                     {/* ================= CATEGORY FILTER ================= */}
+
+                    {/* ================= CATEGORY FILTER ================= */}
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -241,89 +243,146 @@ export default function BookGrid() {
                             spacing={1.25}
                             alignItems="center"
                             justifyContent="center"
-                            // 👇 Reduced bottom margin
                             mb={{ xs: 2, md: 3 }}
-                            sx={{ width: '100%', px: { xs: 2, sm: 3, md: 4 } }}
+                            sx={{
+                                width: '100%',
+                                px: { xs: 2, sm: 3, md: 4 },
+                            }}
                         >
+                            {/* LEFT ARROW */}
                             <IconButton
                                 size="small"
                                 onClick={() => setCategoryPage((p) => Math.max(p - 1, 0))}
-                                disabled={!isMobile || categoryPage === 0}
+                                disabled={categoryPage === 0}
+                                sx={{
+                                    color: '#0077D1',
+                                    borderRadius: '8px',
+                                    width: 34,
+                                    height: 34,
+                                    flexShrink: 0,
+                                    '&:hover': {
+                                        color: '#FFFFFF',
+                                    },
+                                    '&.Mui-disabled': {
+                                        borderColor: '#4444441A',
+                                        color: '#BDBDBD',
+                                    },
+                                }}
                             >
                                 <ChevronLeftIcon />
                             </IconButton>
-                            <Stack direction="row" spacing={1} flexWrap="nowrap">
-                                {(isMobile
-                                    ? [categories[categoryPage]]
-                                    : visibleCategories
-                                ).map((item, index) => {
-                                    const label = item?.title || "All";
-                                    const id = item?._id || "";
-                                    const isSelected = selectedCategory === id;
-                                    return (
-                                        <motion.div
-                                            key={id || "all"}
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.3, delay: index * 0.05 }}
-                                        >
-                                            <Chip
-                                                label={label}
-                                                onClick={() => {
-                                                    setSelectedCategory(id || "");
-                                                    setPage(0);
+
+                            {/* CATEGORY CHIPS - MAXIMUM 4 */}
+                            <Stack
+                                direction="row"
+                                spacing={1}
+                                flexWrap="nowrap"
+                                sx={{
+                                    justifyContent: 'center',
+                                    overflow: 'hidden',
+                                }}
+                            >
+                                {categories
+                                    .slice(categoryPage * 4, categoryPage * 4 + 4)
+                                    .map((item, index) => {
+                                        const label = item?.title || 'All';
+                                        const id = item?._id || '';
+                                        const isSelected = selectedCategory === id;
+
+                                        return (
+                                            <motion.div
+                                                key={id || 'all'}
+                                                initial={{ opacity: 0, scale: 0.8 }}
+                                                whileInView={{ opacity: 1, scale: 1 }}
+                                                viewport={{ once: true }}
+                                                transition={{
+                                                    duration: 0.3,
+                                                    delay: index * 0.05,
                                                 }}
-                                                color={isSelected ? 'primary' : 'default'}
-                                                variant={isSelected ? 'filled' : 'outlined'}
-                                                sx={{
-                                                    fontSize: { xs: 12, sm: 13, md: 14 },
-                                                    fontWeight: 500,
-                                                    px: { xs: 0.5, sm: 1, md: 1.5 },
-                                                    py: { xs: 2.5, sm: 2.5 },
-                                                    flexShrink: 0,
-                                                    cursor: 'pointer',
-                                                    borderRadius: '10px',
-                                                    transition: 'all 0.25s ease',
-                                                    ...(isSelected
-                                                        ? {
-                                                            background:
-                                                                "linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%) !important",
-                                                            color: "#fff !important",
-                                                            border: "2px solid #fff",
-                                                            boxShadow:
-                                                                "0px 2px 8px rgba(119, 119, 119, 0.35)",
-                                                        }
-                                                        : {
-                                                            background: "#F9FAFB",
-                                                            border: "1px solid #E5E7EB",
-                                                            color: "#555",
-                                                            "&:hover": {
+                                            >
+                                                <Chip
+                                                    label={label}
+                                                    onClick={() => {
+                                                        setSelectedCategory(id || '');
+                                                        setPage(0);
+                                                    }}
+                                                    color={isSelected ? 'primary' : 'default'}
+                                                    variant={isSelected ? 'filled' : 'outlined'}
+                                                    sx={{
+                                                        fontSize: {
+                                                            xs: 12,
+                                                            sm: 13,
+                                                            md: 14,
+                                                        },
+                                                        fontWeight: 500,
+                                                        px: {
+                                                            xs: 0.5,
+                                                            sm: 1,
+                                                            md: 1.5,
+                                                        },
+                                                        py: 2.5,
+                                                        flexShrink: 0,
+                                                        cursor: 'pointer',
+                                                        borderRadius: '10px',
+                                                        transition: 'all 0.25s ease',
+
+                                                        ...(isSelected
+                                                            ? {
                                                                 background:
-                                                                    "linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%) !important",
-                                                                border: "2px solid #fff",
-                                                                color: "#E5E7EB",
-                                                            },
-                                                        }),
-                                                }}
-                                            />
-                                        </motion.div>
-                                    );
-                                })}
+                                                                    'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
+                                                                color: '#fff',
+                                                                border: '2px solid #fff',
+                                                                boxShadow:
+                                                                    '0px 2px 8px rgba(119, 119, 119, 0.35)',
+                                                            }
+                                                            : {
+                                                                background: '#F9FAFB',
+                                                                border: '1px solid #4444441A',
+                                                                color: '#444444',
+
+                                                                '&:hover': {
+                                                                    background:
+                                                                        'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
+                                                                    border: '2px solid #fff',
+                                                                    color: '#E5E7EB',
+                                                                },
+                                                            }),
+                                                    }}
+                                                />
+                                            </motion.div>
+                                        );
+                                    })}
                             </Stack>
+
+                            {/* RIGHT ARROW */}
                             <IconButton
                                 size="small"
                                 onClick={() =>
                                     setCategoryPage((p) =>
-                                        Math.min(p + 1, categories.length - 1)
+                                        Math.min(p + 1, Math.ceil(categories.length / 4) - 1)
                                     )
                                 }
-                                disabled={!isMobile || categoryPage === categories.length - 1}
+                                disabled={categoryPage >= Math.ceil(categories.length / 4) - 1}
+                                sx={{
+                                    color: '#0077D1',
+                                    borderRadius: '8px',
+                                    width: 34,
+                                    height: 34,
+                                    flexShrink: 0,
+                                    '&:hover': {
+                                        color: '#FFFFFF',
+                                    },
+                                    '&.Mui-disabled': {
+                                        borderColor: '#4444441A',
+                                        color: '#BDBDBD',
+                                    },
+                                }}
                             >
                                 <ChevronRightIcon />
                             </IconButton>
                         </Stack>
                     </motion.div>
+
 
                     {/* ================= BOOK CARDS ================= */}
                     {/* ================= BOOK CARDS ================= */}
@@ -554,15 +613,22 @@ export default function BookGrid() {
                                                 Read More
                                             </EventButton>
 
+
                                             {/* DYNAMIC ACTION BUTTON - Using MUI Button with Blue Gradient */}
                                             {(() => {
-                                                const isBought = userId && book.buyers && book.buyers.includes(userId);
+                                                const isBought =
+                                                    userId &&
+                                                    book.buyers &&
+                                                    book.buyers.includes(userId);
+
                                                 const links = (() => {
                                                     try {
                                                         const raw = book.socialmedialinks?.[0];
+
                                                         const parsed = raw
-                                                            ? (typeof raw === "string" ? JSON.parse(raw) : raw)
+                                                            ? (typeof raw === 'string' ? JSON.parse(raw) : raw)
                                                             : [];
+
                                                         return parsed.filter(
                                                             (link) =>
                                                                 link &&
@@ -573,29 +639,38 @@ export default function BookGrid() {
                                                     }
                                                 })();
 
-                                                let buttonText = "Book Now";
+                                                let buttonText = 'Book Now';
+
                                                 let onClickAction = () => {
-                                                    const token = localStorage.getItem("token");
+                                                    const token = localStorage.getItem('token');
+
                                                     if (!token) {
                                                         setPendingBook(book);
                                                         setLoginModalOpen(true);
                                                         return;
                                                     }
+
                                                     setPermissionModalBook(book);
                                                     setPermissionModalOpen(true);
                                                 };
 
                                                 if (isBought) {
                                                     if (book.allowDownload) {
-                                                        buttonText = "Download";
-                                                        onClickAction = () => triggerDownload(book.document, book.title);
+                                                        buttonText = 'Download';
+
+                                                        onClickAction = () =>
+                                                            triggerDownload(book.document, book.title);
                                                     } else {
-                                                        buttonText = "Read Now";
-                                                        onClickAction = () => router.push(`/mybooks/read/${book._id}`);
+                                                        buttonText = 'Read Now';
+
+                                                        onClickAction = () =>
+                                                            router.push(`/mybooks/read/${book._id}`);
                                                     }
                                                 } else if (links.length > 0) {
-                                                    buttonText = links[0].platform || "Buy Now";
-                                                    onClickAction = () => window.open(links[0].url, '_blank');
+                                                    buttonText = links[0].platform || 'Buy Now';
+
+                                                    onClickAction = () =>
+                                                        window.open(links[0].url, '_blank');
                                                 }
 
                                                 return (
@@ -605,43 +680,70 @@ export default function BookGrid() {
                                                         onClick={onClickAction}
                                                         sx={{
                                                             fontFamily: '"Red Hat Display", sans-serif',
-                                                            fontWeight: 500,
+                                                            fontWeight: 600,
                                                             fontSize: {
-                                                                xs: "11px",
-                                                                sm: "12px",
-                                                                md: "11px",
-                                                                lg: "14px",
+                                                                xs: '11px',
+                                                                sm: '12px',
+                                                                md: '11px',
+                                                                lg: '14px',
                                                             },
-                                                            lineHeight: "100%",
-                                                            letterSpacing: "-0.01em",
-                                                            textTransform: "none",
-                                                            borderRadius: "10px",
-                                                            px: { xs: 0.75, sm: 1, md: 0.75, lg: 1.5 },
-                                                            py: { xs: 1, sm: 1.3, md: 1.2, lg: 1.8 },
-                                                            flex: "1 1 0",
+                                                            lineHeight: '100%',
+                                                            letterSpacing: '-0.01em',
+                                                            textTransform: 'none',
+                                                            borderRadius: '10px',
+
+                                                            px: {
+                                                                xs: 0.75,
+                                                                sm: 1,
+                                                                md: 0.75,
+                                                                lg: 1.5,
+                                                            },
+
+                                                            py: {
+                                                                xs: 1,
+                                                                sm: 1.3,
+                                                                md: 1.2,
+                                                                lg: 1.8,
+                                                            },
+
+                                                            flex: '1 1 0',
                                                             minWidth: 0,
-                                                            whiteSpace: "nowrap",
-                                                            overflow: "hidden",
-                                                            textOverflow: "ellipsis",
-                                                            color: "#FFFFFF",
-                                                            background: "linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)",
-                                                            position: "relative",
-                                                            border: "none",
-                                                            "&::before": {
+                                                            whiteSpace: 'nowrap',
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+
+                                                            color: '#FFFFFF',
+
+                                                            background:
+                                                                'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
+
+                                                            position: 'relative',
+                                                            border: 'none',
+
+                                                            '&::before': {
                                                                 content: '""',
-                                                                position: "absolute",
+                                                                position: 'absolute',
                                                                 inset: 0,
-                                                                borderRadius: "10px",
-                                                                padding: "1.5px",
-                                                                background: "linear-gradient(106deg,#fff 33%,rgba(255,255,255,0.1) 100%)",
-                                                                WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                                                                WebkitMaskComposite: "xor",
-                                                                maskComposite: "exclude",
-                                                                pointerEvents: "none",
+                                                                borderRadius: '10px',
+                                                                padding: '1.5px',
+
+                                                                background:
+                                                                    'linear-gradient(106deg,#fff 33%,rgba(255,255,255,0.1) 100%)',
+
+                                                                WebkitMask:
+                                                                    'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+
+                                                                WebkitMaskComposite: 'xor',
+                                                                maskComposite: 'exclude',
+
+                                                                pointerEvents: 'none',
                                                             },
-                                                            "&:hover": {
-                                                                boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
-                                                                background: "linear-gradient(98.48deg, #85b4ef 0%, #076ecf 100%)",
+
+                                                            '&:hover': {
+                                                                boxShadow: '0 8px 20px rgba(0,0,0,0.25)',
+
+                                                                background:
+                                                                    'linear-gradient(98.48deg, #85b4ef 0%, #076ecf 100%)',
                                                             },
                                                         }}
                                                     >
@@ -649,6 +751,7 @@ export default function BookGrid() {
                                                     </Button>
                                                 );
                                             })()}
+
                                         </Stack>
                                     </CardContent>
                                 </Card>
@@ -765,11 +868,11 @@ export default function BookGrid() {
                             }}
                             sx={{
                                 fontSize: 13,
-                                fontWeight: 500,
-                                color: '#087EDF',
+                                fontWeight: 600,
+                                color: '#3096E1',
                                 textDecoration: 'underline',
                                 cursor: 'pointer',
-                                '&:hover': { color: '#065FA8' },
+                                '&:hover': { color: '#3096E1' },
                             }}
                         >
                             {booksLoading && showAll ? 'Loading...' : showAll ? 'Show less' : 'View All'}

@@ -1,8 +1,10 @@
+
 'use client';
+
 import { Box, Grid, Typography, Stack, IconButton } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import axiosInstance from "@/lib/axios";
+import axiosInstance from '@/lib/axios';
 import { useRouter } from 'next/navigation';
 import UnifiedButton from '@/app/_components/buttons/UnifiedButton';
 import Section from '@/app/_components/common/Section';
@@ -18,9 +20,13 @@ export default function BookCard() {
   const [permissionModalOpen, setPermissionModalOpen] = useState(false);
   const [permissionModalBook, setPermissionModalBook] = useState(null);
 
+  const turquoiseGradient =
+    'linear-gradient(104.26deg, #43ced8 19.55%, #009EAA 100%)';
+
   useEffect(() => {
     try {
       const storedUser = localStorage.getItem('user');
+
       if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
         setUserId(parsedUser?._id || parsedUser?.id || null);
@@ -32,20 +38,27 @@ export default function BookCard() {
 
   const triggerDownload = async (filePath, title) => {
     if (!filePath) return;
-    const baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://192.168.1.17:8000';
+
+    const baseURL =
+      process.env.NEXT_PUBLIC_API_URL || 'http://192.168.1.17:8000';
+
     const fileUrl = filePath.startsWith('http')
       ? filePath
       : `${baseURL}/${filePath.replace(/^\/+/, '')}`;
+
     try {
       const response = await fetch(fileUrl);
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
+
       const link = document.createElement('a');
       link.href = blobUrl;
       link.download = filePath.split('/').pop() || `${title}.pdf`;
+
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+
       window.URL.revokeObjectURL(blobUrl);
     } catch (err) {
       console.error('Download failed:', err);
@@ -57,103 +70,110 @@ export default function BookCard() {
     const fetchBooks = async () => {
       try {
         const res = await axiosInstance.get('/frontendApis/getAllBooks', {
-          params: { size: 10, page: 0, search: '' }
+          params: { size: 10, page: 0, search: '' },
         });
+
         const allBooks = res?.data?.data?.books || [];
-        const publishedBooks = allBooks.filter(book => book.isPublished === true);
+        const publishedBooks = allBooks.filter(
+          (book) => book.isPublished === true
+        );
+
         setBooks(publishedBooks);
       } catch (err) {
         console.error('Book API error:', err);
       }
     };
+
     fetchBooks();
   }, []);
 
-  // Shared styles for the original "Read More" glass button (colors preserved)
-  const readMoreSx = {
-    textTransform: "none",
-    fontFamily: '"Red Hat Display", sans-serif',
-    fontWeight: 600,
-    fontSize: { xs: "13px", sm: "14px", md: "15px", lg: "16px" },
-    lineHeight: "100%",
-    letterSpacing: "-0.01em",
-    px: { xs: 2, sm: 2, md: 3 },
-    height: { xs: "42px", md: "48px" },
-    minHeight: { xs: "42px", md: "48px" },
-    borderRadius: "12px",
-    color: "#fff",
-    width: { xs: "100%", sm: "150px", md: "170px" },
-    minWidth: { xs: "100%", sm: "150px", md: "170px" },
-    background: "rgba(255,255,255,0.15)",
-    backdropFilter: "blur(10px)",
-    WebkitBackdropFilter: "blur(10px)",
-    position: "relative",
-    border: "none",
-    boxShadow: "none",
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      inset: 0,
-      borderRadius: "12px",
-      padding: "2px",
-      background: "linear-gradient(106deg, #FFFFFF 34%, rgba(255,255,255,0.1) 105%)",
-      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-      WebkitMaskComposite: "xor",
-      maskComposite: "exclude",
-      pointerEvents: "none",
-    },
-    "&:hover": {
-      background: "rgba(255,255,255,0.25)",
-      boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
-      transform: "none",
-    },
-    "&:active": {
-      transform: "none",
-    },
-  };
 
-  // Shared styles for the original coral "Buy Now" button (colors preserved)
+// READ MORE BUTTON - CORAL GRADIENT
+const readMoreSx = {
+  textTransform: 'none',
+  fontFamily: '"Red Hat Display", sans-serif',
+  fontWeight: 600,
+  fontSize: { xs: '13px', sm: '14px', md: '15px', lg: '16px' },
+  lineHeight: '100%',
+  letterSpacing: '-0.01em',
+  px: { xs: 2, sm: 2, md: 3 },
+  height: { xs: '42px', md: '48px' },
+  minHeight: { xs: '42px', md: '48px' },
+  borderRadius: '12px',
+  color: '#FFFFFF',
+  width: { xs: '100%', sm: '150px', md: '170px' },
+  minWidth: { xs: '100%', sm: '150px', md: '170px' },
+  background: 'linear-gradient(91.44deg, #FF826E 0%, #DE472F 100%)',
+  position: 'relative',
+  border: 'none',
+  boxShadow: '0 4px 12px rgba(222, 71, 47, 0.2)',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    borderRadius: '12px',
+    padding: '2px',
+    background: 'linear-gradient(106deg, #FFFFFF 34%, rgba(255,255,255,0.1) 105%)',
+    WebkitMask:
+      'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+    WebkitMaskComposite: 'xor',
+    maskComposite: 'exclude',
+    pointerEvents: 'none',
+  },
+  '&:hover': {
+    background: 'linear-gradient(91.44deg, #FF826E 0%, #DE472F 100%)',
+    boxShadow: '0 8px 20px rgba(222, 71, 47, 0.35)',
+    transform: 'none',
+  },
+  '&:active': {
+    transform: 'none',
+  },
+};
+
+  // TURQUOISE BUY NOW BUTTON
   const buyNowSx = {
-    textTransform: "none",
+    textTransform: 'none',
     fontFamily: '"Red Hat Display", sans-serif',
     fontWeight: 600,
-    fontSize: { xs: "13px", sm: "14px", md: "15px", lg: "16px" },
-    lineHeight: "100%",
-    letterSpacing: "-0.01em",
+    fontSize: { xs: '13px', sm: '14px', md: '15px', lg: '16px' },
+    lineHeight: '100%',
+    letterSpacing: '-0.01em',
     px: { xs: 2, sm: 2, md: 3 },
-    height: { xs: "42px", md: "48px" },
-    minHeight: { xs: "42px", md: "48px" },
-    borderRadius: "12px",
-    color: "#fff",
-    width: "100%",
-    minWidth: "100%",
-    background: "linear-gradient(98.48deg,#FF826E 0%,#DE472F 100%)",
-    position: "relative",
-    border: "none",
-    boxShadow: "none",
-    "&::before": {
+    height: { xs: '42px', md: '48px' },
+    minHeight: { xs: '42px', md: '48px' },
+    borderRadius: '12px',
+    color: '#fff',
+    width: '100%',
+    minWidth: '100%',
+    background: turquoiseGradient,
+    position: 'relative',
+    border: 'none',
+    boxShadow: 'none',
+    '&::before': {
       content: '""',
-      position: "absolute",
+      position: 'absolute',
       inset: 0,
-      borderRadius: "12px",
-      padding: "2px",
-      background: "linear-gradient(106deg, #FFFFFF 34%, rgba(255,255,255,0.1) 105%)",
-      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-      WebkitMaskComposite: "xor",
-      maskComposite: "exclude",
-      pointerEvents: "none",
+      borderRadius: '12px',
+      padding: '2px',
+      background:
+        'linear-gradient(106deg, #FFFFFF 34%, rgba(255,255,255,0.1) 105%)',
+      WebkitMask:
+        'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+      WebkitMaskComposite: 'xor',
+      maskComposite: 'exclude',
+      pointerEvents: 'none',
     },
-    "&:hover": {
-      background: "linear-gradient(98.48deg,#FF826E 0%,#DE472F 100%)",
-      boxShadow: "0 10px 24px rgba(0,0,0,0.35)",
-      transform: "none",
+    '&:hover': {
+      background: turquoiseGradient,
+      boxShadow: '0 10px 24px rgba(0,158,170,0.35)',
+      transform: 'none',
     },
-    "&:active": {
-      transform: "none",
+    '&:active': {
+      transform: 'none',
     },
   };
 
-  // Shared styles for modal "blue" button (colors preserved)
+  // TURQUOISE MODAL PRIMARY BUTTON
   const modalPrimarySx = {
     borderRadius: '12px',
     textTransform: 'none',
@@ -163,20 +183,24 @@ export default function BookCard() {
     minHeight: '40px',
     minWidth: '100%',
     py: 1.2,
-    background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
-    boxShadow: '0 4px 14px rgba(8,126,223,0.35)',
+    background: turquoiseGradient,
+    boxShadow: '0 4px 14px rgba(0,158,170,0.35)',
     color: '#fff',
-    "&::before": { display: "none" },
-    '&:hover': {
-      opacity: 0.92,
-      boxShadow: '0 6px 18px rgba(8,126,223,0.4)',
-      transform: "none",
-      background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
+    '&::before': {
+      display: 'none',
     },
-    '&:active': { transform: "none" },
+    '&:hover': {
+      opacity: 0.95,
+      boxShadow: '0 6px 18px rgba(0,158,170,0.4)',
+      transform: 'none',
+      background: turquoiseGradient,
+    },
+    '&:active': {
+      transform: 'none',
+    },
   };
 
-  // Shared styles for modal "outline" button (colors preserved)
+  // MODAL OUTLINE BUTTON
   const modalOutlineSx = {
     borderRadius: '12px',
     textTransform: 'none',
@@ -190,18 +214,21 @@ export default function BookCard() {
     py: 1.2,
     background: '#fff',
     boxShadow: 'none',
-    "&::before": { display: "none" },
+    '&::before': {
+      display: 'none',
+    },
     '&:hover': {
       borderColor: '#CBD5E1',
       bgcolor: '#F8FAFC',
-      transform: "none",
+      transform: 'none',
       background: '#F8FAFC',
     },
-    '&:active': { transform: "none" },
+    '&:active': {
+      transform: 'none',
+    },
   };
 
   return (
-    // 👇 1. Reduced top padding (pt) while keeping bottom padding
     <Section sx={{ pt: { xs: 2, md: 4 }, pb: { xs: 6, md: 8 } }}>
       <SiteContainer
         sx={{
@@ -222,13 +249,12 @@ export default function BookCard() {
             <Box
               key={book._id}
               sx={{
-                width: "100%",
-                mx: "auto",
-                borderRadius: "28px",
-                overflow: "hidden",
+                width: '100%',
+                mx: 'auto',
+                borderRadius: '28px',
+                overflow: 'hidden',
                 boxShadow: 3,
                 mb: { xs: 6, md: 10 },
-                // 👇 2. Reduced top margin (mt) of the cards to pull them up
                 mt: { xs: 2, md: 4 },
               }}
             >
@@ -261,17 +287,25 @@ export default function BookCard() {
                     transition={{ duration: 0.4 }}
                     style={{ width: '100%', height: '100%' }}
                   >
-                    <Box sx={{ width: "100%", height: "100%", position: "relative" }}>
+                    <Box
+                      sx={{
+                        width: '100%',
+                        height: '100%',
+                        position: 'relative',
+                      }}
+                    >
                       <Box
                         component="img"
                         src={`${process.env.NEXT_PUBLIC_API_URL}/${book.image}`}
                         alt="Book"
                         sx={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          transition: "transform 0.4s ease",
-                          "&:hover": { transform: "scale(1.05)" },
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          transition: 'transform 0.4s ease',
+                          '&:hover': {
+                            transform: 'scale(1.05)',
+                          },
                         }}
                       />
                     </Box>
@@ -285,7 +319,7 @@ export default function BookCard() {
                   sm={6}
                   sx={{
                     width: { xs: '100%', sm: '50%' },
-                    background: 'linear-gradient(135deg, #2EC4C9, #17A2B8)',
+                    background: turquoiseGradient,
                     color: '#fff',
                     p: { xs: 3, sm: 3, md: 5 },
                     display: 'flex',
@@ -300,17 +334,33 @@ export default function BookCard() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4 }}
                   >
-                    <Box sx={{ display: 'flex', gap: 1.5, mb: 1.5, flexWrap: 'wrap' }}>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        gap: 1.5,
+                        mb: 1.5,
+                        flexWrap: 'wrap',
+                      }}
+                    >
                       <Box
                         sx={{
-                          px: 1.5, py: 0.5, borderRadius: '6px', fontSize: '11px',
-                          fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px',
-                          backgroundColor: book.allowDownload ? '#E6FDF9' : '#FFF1F2',
+                          px: 1.5,
+                          py: 0.5,
+                          borderRadius: '6px',
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.5px',
+                          backgroundColor: book.allowDownload
+                            ? '#E6FDF9'
+                            : '#FFF1F2',
                           color: book.allowDownload ? '#0A847E' : '#E11D48',
                           display: 'inline-block',
                         }}
                       >
-                        {book.allowDownload ? '📥 Downloadable' : '👁️ Readable Only'}
+                        {book.allowDownload
+                          ? '📥 Downloadable'
+                          : '👁️ Readable Only'}
                       </Box>
                     </Box>
 
@@ -318,10 +368,15 @@ export default function BookCard() {
                       sx={{
                         fontFamily: '"Red Hat Display", sans-serif',
                         fontWeight: 400,
-                        fontSize: { xs: "14px", sm: "15px", md: "16px", lg: "17px" },
-                        lineHeight: { xs: 1.3, md: "100%" },
-                        letterSpacing: "0%",
-                        color: "#F9F9F9",
+                        fontSize: {
+                          xs: '14px',
+                          sm: '15px',
+                          md: '16px',
+                          lg: '17px',
+                        },
+                        lineHeight: { xs: 1.3, md: '100%' },
+                        letterSpacing: '0%',
+                        color: '#F9F9F9',
                         opacity: 0.85,
                         mb: { xs: 0.5, md: 1 },
                       }}
@@ -340,10 +395,20 @@ export default function BookCard() {
                       sx={{
                         fontFamily: '"Red Hat Display", sans-serif',
                         fontWeight: 700,
-                        fontSize: { xs: "24px", sm: "28px", md: "34px", lg: "40px" },
-                        lineHeight: { xs: 1.2, sm: 1.15, md: 1.1, lg: "100%" },
-                        letterSpacing: "0%",
-                        color: "#fff",
+                        fontSize: {
+                          xs: '24px',
+                          sm: '28px',
+                          md: '34px',
+                          lg: '40px',
+                        },
+                        lineHeight: {
+                          xs: 1.2,
+                          sm: 1.15,
+                          md: 1.1,
+                          lg: '100%',
+                        },
+                        letterSpacing: '0%',
+                        color: '#F9F9F9',
                         mb: { xs: 1.5, md: 2 },
                       }}
                     >
@@ -361,15 +426,28 @@ export default function BookCard() {
                       sx={{
                         fontFamily: '"Red Hat Display", sans-serif',
                         fontWeight: 400,
-                        fontSize: { xs: "14px", sm: "15px", md: "16px", lg: "17px" },
-                        lineHeight: { xs: 1.5, sm: 1.5, md: "100%" },
-                        letterSpacing: "0%",
-                        color: "#fff",
+                        fontSize: {
+                          xs: '14px',
+                          sm: '15px',
+                          md: '16px',
+                          lg: '17px',
+                        },
+                        lineHeight: {
+                          xs: 1.5,
+                          sm: 1.5,
+                          md: '100%',
+                        },
+                        letterSpacing: '0%',
+                        color: '#F9F9F9',
                         opacity: 0.9,
                         mb: { xs: 2, md: 3 },
-                        "& p": { margin: 0 },
+                        '& p': {
+                          margin: 0,
+                        },
                       }}
-                      dangerouslySetInnerHTML={{ __html: book.description }}
+                      dangerouslySetInnerHTML={{
+                        __html: book.description,
+                      }}
                     />
                   </motion.div>
 
@@ -383,10 +461,15 @@ export default function BookCard() {
                       sx={{
                         fontFamily: '"Red Hat Display", sans-serif',
                         fontWeight: 700,
-                        fontSize: { xs: "18px", sm: "20px", md: "22px", lg: "26px" },
-                        lineHeight: { xs: 1.2, md: "100%" },
-                        letterSpacing: "0%",
-                        color: "#fff",
+                        fontSize: {
+                          xs: '18px',
+                          sm: '20px',
+                          md: '22px',
+                          lg: '26px',
+                        },
+                        lineHeight: { xs: 1.2, md: '100%' },
+                        letterSpacing: '0%',
+                        color: '#F9F9F9',
                         mb: { xs: 2, md: 3 },
                       }}
                     >
@@ -394,7 +477,10 @@ export default function BookCard() {
                     </Typography>
                   </motion.div>
 
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1.5, sm: 1.5, md: 2 }}>
+                  <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    spacing={{ xs: 1.5, sm: 1.5, md: 2 }}
+                  >
                     {/* READ MORE */}
                     <motion.div
                       initial={{ opacity: 0, x: -20 }}
@@ -417,17 +503,26 @@ export default function BookCard() {
 
                     {/* DYNAMIC ACTION BUTTON */}
                     {(() => {
-                      const isBought = userId && book.buyers && book.buyers.includes(userId);
+                      const isBought =
+                        userId &&
+                        book.buyers &&
+                        book.buyers.includes(userId);
+
                       const links = (() => {
                         try {
                           const raw = book.socialmedialinks?.[0];
-                          return raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : [];
+                          return raw
+                            ? typeof raw === 'string'
+                              ? JSON.parse(raw)
+                              : raw
+                            : [];
                         } catch {
                           return [];
                         }
                       })();
 
-                      let buttonText = "Buy Now";
+                      let buttonText = 'Buy Now';
+
                       let onClickAction = () => {
                         setPermissionModalBook(book);
                         setPermissionModalOpen(true);
@@ -435,15 +530,18 @@ export default function BookCard() {
 
                       if (isBought) {
                         if (book.allowDownload) {
-                          buttonText = "Download";
-                          onClickAction = () => triggerDownload(book.document, book.title);
+                          buttonText = 'Download';
+                          onClickAction = () =>
+                            triggerDownload(book.document, book.title);
                         } else {
-                          buttonText = "Read Now";
-                          onClickAction = () => router.push(`/mybooks/read/${book._id}`);
+                          buttonText = 'Read Now';
+                          onClickAction = () =>
+                            router.push(`/mybooks/read/${book._id}`);
                         }
                       } else if (links.length > 0) {
-                        buttonText = links[0].platform || "Buy Now";
-                        onClickAction = () => window.open(links[0].url, '_blank');
+                        buttonText = links[0].platform || 'Buy Now';
+                        onClickAction = () =>
+                          window.open(links[0].url, '_blank');
                       }
 
                       return (
@@ -478,11 +576,14 @@ export default function BookCard() {
           <Box
             onClick={() => setBookModalOpen(false)}
             sx={{
-              position: 'fixed', inset: 0,
+              position: 'fixed',
+              inset: 0,
               bgcolor: 'rgba(0,0,0,0.5)',
               backdropFilter: 'blur(6px)',
               zIndex: 9999,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               p: { xs: 2, md: 4 },
             }}
           >
@@ -493,26 +594,45 @@ export default function BookCard() {
               style={{ width: '100%', maxWidth: 540 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <Box sx={{
-                bgcolor: '#fff', borderRadius: '20px', overflow: 'hidden',
-                boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
-              }}>
+              <Box
+                sx={{
+                  bgcolor: '#fff',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
+                }}
+              >
                 {/* HEADER */}
-                <Box sx={{
-                  background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
-                  px: 3, py: 2,
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                }}>
-                  <Typography fontSize={14} fontWeight={600} color="#fff" letterSpacing={0.3}>
-                    📖 Book Detailss
+                <Box
+                  sx={{
+                    background: turquoiseGradient,
+                    px: 3,
+                    py: 2,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <Typography
+                    fontSize={14}
+                    fontWeight={600}
+                    color="#fff"
+                    letterSpacing={0.3}
+                  >
+                    📖 Book Details
                   </Typography>
+
                   <IconButton
                     onClick={() => setBookModalOpen(false)}
                     size="small"
                     sx={{
-                      color: '#fff', bgcolor: 'rgba(0,0,0,0.15)',
-                      borderRadius: '8px', p: 0.5,
-                      '&:hover': { bgcolor: 'rgba(0,0,0,0.3)' },
+                      color: '#fff',
+                      bgcolor: 'rgba(0,0,0,0.15)',
+                      borderRadius: '8px',
+                      p: 0.5,
+                      '&:hover': {
+                        bgcolor: 'rgba(0,0,0,0.3)',
+                      },
                     }}
                   >
                     ✕
@@ -521,50 +641,106 @@ export default function BookCard() {
 
                 {/* BODY */}
                 <Box sx={{ p: 3 }}>
-                  <Box sx={{ display: 'flex', gap: 2.5, mb: 2.5, alignItems: 'flex-start' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      gap: 2.5,
+                      mb: 2.5,
+                      alignItems: 'flex-start',
+                    }}
+                  >
                     <Box
                       component="img"
-                      src={selectedBook.image
-                        ? `${process.env.NEXT_PUBLIC_API_URL}/${selectedBook.image}`
-                        : '/Book.png'}
+                      src={
+                        selectedBook.image
+                          ? `${process.env.NEXT_PUBLIC_API_URL}/${selectedBook.image}`
+                          : '/Book.png'
+                      }
                       alt={selectedBook.title}
                       sx={{
-                        width: 90, height: 120, objectFit: 'cover', borderRadius: '10px',
-                        boxShadow: '0 4px 16px rgba(8,126,223,0.2)', flexShrink: 0,
+                        width: 90,
+                        height: 120,
+                        objectFit: 'cover',
+                        borderRadius: '10px',
+                        boxShadow: '0 4px 16px rgba(0,158,170,0.2)',
+                        flexShrink: 0,
                       }}
                     />
+
                     <Box>
-                      <Typography fontSize={17} fontWeight={700} color="#1E293B" mb={0.5}>
+                      <Typography
+                        fontSize={17}
+                        fontWeight={700}
+                        color="#1E293B"
+                        mb={0.5}
+                      >
                         {selectedBook.title}
                       </Typography>
+
                       {selectedBook.author && (
                         <Typography fontSize={12} color="#64748B" mb={1}>
                           by {selectedBook.author}
                         </Typography>
                       )}
-                      <Box sx={{
-                        display: 'inline-block', px: 1.5, py: 0.4, bgcolor: '#EFF6FF',
-                        borderRadius: '8px', fontSize: 11, color: '#087EDF', fontWeight: 600,
-                      }}>
+
+                      <Box
+                        sx={{
+                          display: 'inline-block',
+                          px: 1.5,
+                          py: 0.4,
+                          bgcolor: '#E8FCFF',
+                          borderRadius: '8px',
+                          fontSize: 11,
+                          color: '#009EAA',
+                          fontWeight: 600,
+                        }}
+                      >
                         Available Now
                       </Box>
                     </Box>
                   </Box>
 
-                  <Box sx={{ height: '1px', bgcolor: '#F1F5F9', mb: 2.5 }} />
+                  <Box
+                    sx={{
+                      height: '1px',
+                      bgcolor: '#F1F5F9',
+                      mb: 2.5,
+                    }}
+                  />
 
-                  <Typography fontSize={12.5} fontWeight={600} color="#94A3B8" letterSpacing={0.5} mb={1} sx={{ textTransform: 'uppercase' }}>
+                  <Typography
+                    fontSize={12.5}
+                    fontWeight={600}
+                    color="#94A3B8"
+                    letterSpacing={0.5}
+                    mb={1}
+                    sx={{ textTransform: 'uppercase' }}
+                  >
                     About this book
                   </Typography>
+
                   <Box
-                    dangerouslySetInnerHTML={{ __html: selectedBook.description }}
+                    dangerouslySetInnerHTML={{
+                      __html: selectedBook.description,
+                    }}
                     sx={{
-                      fontSize: 13.5, color: '#475569', lineHeight: 1.75, mb: 3,
+                      fontSize: 13.5,
+                      color: '#475569',
+                      lineHeight: 1.75,
+                      mb: 3,
                       '& p': { margin: 0 },
-                      maxHeight: 160, overflowY: 'auto', pr: 0.5,
+                      maxHeight: 160,
+                      overflowY: 'auto',
+                      pr: 0.5,
                       '&::-webkit-scrollbar': { width: 4 },
-                      '&::-webkit-scrollbar-track': { bgcolor: '#F8FAFC', borderRadius: 4 },
-                      '&::-webkit-scrollbar-thumb': { bgcolor: '#CBD5E1', borderRadius: 4 },
+                      '&::-webkit-scrollbar-track': {
+                        bgcolor: '#F8FAFC',
+                        borderRadius: 4,
+                      },
+                      '&::-webkit-scrollbar-thumb': {
+                        bgcolor: '#CBD5E1',
+                        borderRadius: 4,
+                      },
                     }}
                   />
 
@@ -588,19 +764,29 @@ export default function BookCard() {
                     </UnifiedButton>
 
                     {(() => {
-                      const isBought = userId && selectedBook.buyers && selectedBook.buyers.includes(userId);
+                      const isBought =
+                        userId &&
+                        selectedBook.buyers &&
+                        selectedBook.buyers.includes(userId);
+
                       const links = (() => {
                         try {
                           const raw = selectedBook.socialmedialinks?.[0];
-                          return raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : [];
+                          return raw
+                            ? typeof raw === 'string'
+                              ? JSON.parse(raw)
+                              : raw
+                            : [];
                         } catch {
                           return [];
                         }
                       })();
 
-                      let buttonText = "Purchase Now →";
+                      let buttonText = 'Purchase Now →';
+
                       let onClickAction = () => {
                         setBookModalOpen(false);
+
                         if (links.length > 0) {
                           setPurchaseModalOpen(true);
                         } else {
@@ -611,20 +797,28 @@ export default function BookCard() {
 
                       if (isBought) {
                         if (selectedBook.allowDownload) {
-                          buttonText = "Download Book";
+                          buttonText = 'Download Book';
                           onClickAction = () => {
                             setBookModalOpen(false);
-                            triggerDownload(selectedBook.document, selectedBook.title);
+                            triggerDownload(
+                              selectedBook.document,
+                              selectedBook.title
+                            );
                           };
                         } else {
-                          buttonText = "Read Book Now";
+                          buttonText = 'Read Book Now';
                           onClickAction = () => {
                             setBookModalOpen(false);
-                            router.push(`/mybooks/read/${selectedBook._id}`);
+                            router.push(
+                              `/mybooks/read/${selectedBook._id}`
+                            );
                           };
                         }
                       } else if (links.length > 0) {
-                        buttonText = `Buy on ${links[0].platform || "External Store"}`;
+                        buttonText = `Buy on ${
+                          links[0].platform || 'External Store'
+                        }`;
+
                         onClickAction = () => {
                           setBookModalOpen(false);
                           window.open(links[0].url, '_blank');
@@ -658,11 +852,14 @@ export default function BookCard() {
           <Box
             onClick={() => setPurchaseModalOpen(false)}
             sx={{
-              position: 'fixed', inset: 0,
+              position: 'fixed',
+              inset: 0,
               bgcolor: 'rgba(0,0,0,0.5)',
               backdropFilter: 'blur(6px)',
               zIndex: 9999,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               p: { xs: 2, md: 4 },
             }}
           >
@@ -673,25 +870,39 @@ export default function BookCard() {
               style={{ width: '100%', maxWidth: 420 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <Box sx={{
-                bgcolor: '#fff', borderRadius: '20px', overflow: 'hidden',
-                boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
-              }}>
-                <Box sx={{
-                  background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
-                  px: 3, py: 2,
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                }}>
+              <Box
+                sx={{
+                  bgcolor: '#fff',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
+                }}
+              >
+                <Box
+                  sx={{
+                    background: turquoiseGradient,
+                    px: 3,
+                    py: 2,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
                   <Typography fontSize={14} fontWeight={600} color="#fff">
                     🛒 Purchase Book
                   </Typography>
+
                   <IconButton
                     onClick={() => setPurchaseModalOpen(false)}
                     size="small"
                     sx={{
-                      color: '#fff', bgcolor: 'rgba(0,0,0,0.15)',
-                      borderRadius: '8px', p: 0.5,
-                      '&:hover': { bgcolor: 'rgba(0,0,0,0.3)' },
+                      color: '#fff',
+                      bgcolor: 'rgba(0,0,0,0.15)',
+                      borderRadius: '8px',
+                      p: 0.5,
+                      '&:hover': {
+                        bgcolor: 'rgba(0,0,0,0.3)',
+                      },
                     }}
                   >
                     ✕
@@ -699,103 +910,227 @@ export default function BookCard() {
                 </Box>
 
                 <Box sx={{ p: 3 }}>
-                  <Box sx={{
-                    display: 'flex', gap: 2, alignItems: 'center',
-                    bgcolor: '#F8FAFF', borderRadius: '12px', p: 2, mb: 3,
-                  }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      gap: 2,
+                      alignItems: 'center',
+                      bgcolor: '#F0FDFF',
+                      borderRadius: '12px',
+                      p: 2,
+                      mb: 3,
+                    }}
+                  >
                     <Box
                       component="img"
-                      src={selectedBook.image
-                        ? `${process.env.NEXT_PUBLIC_API_URL}/${selectedBook.image}`
-                        : '/Book.png'}
-                      sx={{ width: 48, height: 64, objectFit: 'cover', borderRadius: '6px' }}
+                      src={
+                        selectedBook.image
+                          ? `${process.env.NEXT_PUBLIC_API_URL}/${selectedBook.image}`
+                          : '/Book.png'
+                      }
+                      sx={{
+                        width: 48,
+                        height: 64,
+                        objectFit: 'cover',
+                        borderRadius: '6px',
+                      }}
                     />
+
                     <Box>
-                      <Typography fontSize={14} fontWeight={700} color="#1E293B">
+                      <Typography
+                        fontSize={14}
+                        fontWeight={700}
+                        color="#1E293B"
+                      >
                         {selectedBook.title}
                       </Typography>
-                      <Typography fontSize={12} color="#087EDF" fontWeight={500} mt={0.3}>
+
+                      <Typography
+                        fontSize={12}
+                        color="#009EAA"
+                        fontWeight={500}
+                        mt={0.3}
+                      >
                         Ready to purchase
                       </Typography>
                     </Box>
                   </Box>
 
-                  <Box sx={{
-                    bgcolor: '#F8FAFF', borderRadius: '14px', p: 2.5, mb: 2.5,
-                    border: '1px solid #DBEAFE',
-                  }}>
-                    <Typography fontSize={12} fontWeight={600} color="#94A3B8" letterSpacing={0.5} mb={2} sx={{ textTransform: 'uppercase' }}>
+                  <Box
+                    sx={{
+                      bgcolor: '#F0FDFF',
+                      borderRadius: '14px',
+                      p: 2.5,
+                      mb: 2.5,
+                      border: '1px solid #BDEFF2',
+                    }}
+                  >
+                    <Typography
+                      fontSize={12}
+                      fontWeight={600}
+                      color="#94A3B8"
+                      letterSpacing={0.5}
+                      mb={2}
+                      sx={{ textTransform: 'uppercase' }}
+                    >
                       Order Summary
                     </Typography>
 
                     <Stack spacing={1.2}>
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography fontSize={13} color="#64748B">Book</Typography>
-                        <Typography fontSize={13} fontWeight={600} color="#1E293B">
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Typography fontSize={13} color="#64748B">
+                          Book
+                        </Typography>
+
+                        <Typography
+                          fontSize={13}
+                          fontWeight={600}
+                          color="#1E293B"
+                        >
                           {selectedBook.title}
                         </Typography>
                       </Box>
+
                       <Box sx={{ height: '1px', bgcolor: '#E2E8F0' }} />
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography fontSize={13} color="#64748B">Format</Typography>
-                        <Box sx={{
-                          px: 1.5, py: 0.3, bgcolor: '#EFF6FF', borderRadius: '6px',
-                          fontSize: 11, color: '#087EDF', fontWeight: 600,
-                        }}>
+
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Typography fontSize={13} color="#64748B">
+                          Format
+                        </Typography>
+
+                        <Box
+                          sx={{
+                            px: 1.5,
+                            py: 0.3,
+                            bgcolor: '#E8FCFF',
+                            borderRadius: '6px',
+                            fontSize: 11,
+                            color: '#009EAA',
+                            fontWeight: 600,
+                          }}
+                        >
                           Digital Copy
                         </Box>
                       </Box>
                     </Stack>
                   </Box>
 
-                  <Typography fontSize={12} fontWeight={600} color="#94A3B8" letterSpacing={0.5} mb={1.5} sx={{ textTransform: 'uppercase' }}>
+                  <Typography
+                    fontSize={12}
+                    fontWeight={600}
+                    color="#94A3B8"
+                    letterSpacing={0.5}
+                    mb={1.5}
+                    sx={{ textTransform: 'uppercase' }}
+                  >
                     Complete your purchase
                   </Typography>
 
                   <Stack spacing={1.5} mb={2.5}>
                     {(() => {
                       try {
-                        const links = JSON.parse(selectedBook.socialmedialinks?.[0] || '[]');
+                        const raw = selectedBook.socialmedialinks?.[0];
+                        const links = raw
+                          ? typeof raw === 'string'
+                            ? JSON.parse(raw)
+                            : raw
+                          : [];
+
                         return links.map((link, i) => (
                           <Box
                             key={i}
                             onClick={() => window.open(link.url, '_blank')}
                             sx={{
-                              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                              p: 2, borderRadius: '14px', border: '1.5px solid #DBEAFE',
-                              bgcolor: '#fff', cursor: 'pointer', transition: 'all 0.2s',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              p: 2,
+                              borderRadius: '14px',
+                              border: '1.5px solid #BDEFF2',
+                              bgcolor: '#fff',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s',
                               '&:hover': {
-                                borderColor: '#087EDF', bgcolor: '#F0F9FF',
+                                borderColor: '#009EAA',
+                                bgcolor: '#F0FDFF',
                                 transform: 'translateY(-1px)',
-                                boxShadow: '0 4px 14px rgba(8,126,223,0.12)',
+                                boxShadow:
+                                  '0 4px 14px rgba(0,158,170,0.12)',
                               },
                             }}
                           >
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                              <Box sx={{
-                                width: 36, height: 36, borderRadius: '10px',
-                                background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontSize: 16, flexShrink: 0,
-                              }}>
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 1.5,
+                              }}
+                            >
+                              <Box
+                                sx={{
+                                  width: 36,
+                                  height: 36,
+                                  borderRadius: '10px',
+                                  background: turquoiseGradient,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  fontSize: 16,
+                                  flexShrink: 0,
+                                }}
+                              >
                                 🛒
                               </Box>
+
                               <Box>
-                                <Typography fontSize={13} fontWeight={600} color="#1E293B">
-                                  {link.platform || link.name || `Buy Now`}
+                                <Typography
+                                  fontSize={13}
+                                  fontWeight={600}
+                                  color="#1E293B"
+                                >
+                                  {link.platform || link.name || 'Buy Now'}
                                 </Typography>
+
                                 <Typography fontSize={11} color="#94A3B8">
                                   Secure checkout
                                 </Typography>
                               </Box>
                             </Box>
 
-                            <Box sx={{
-                              display: 'flex', alignItems: 'center', gap: 0.5,
-                              color: '#087EDF', fontSize: 12, fontWeight: 600,
-                            }}>
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 0.5,
+                                color: '#009EAA',
+                                fontSize: 12,
+                                fontWeight: 600,
+                              }}
+                            >
                               Pay
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+
+                              <svg
+                                width="14"
+                                height="14"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
                                 <polyline points="9 18 15 12 9 6" />
                               </svg>
                             </Box>
@@ -803,7 +1138,12 @@ export default function BookCard() {
                         ));
                       } catch {
                         return (
-                          <Typography fontSize={13} color="#94A3B8" textAlign="center" py={2}>
+                          <Typography
+                            fontSize={13}
+                            color="#94A3B8"
+                            textAlign="center"
+                            py={2}
+                          >
                             No payment options available.
                           </Typography>
                         );
@@ -811,10 +1151,15 @@ export default function BookCard() {
                     })()}
                   </Stack>
 
-                  <Box sx={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    gap: 1, mb: 2,
-                  }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 1,
+                      mb: 2,
+                    }}
+                  >
                     <Typography fontSize={11} color="#94A3B8">
                       🔒 Secure & encrypted checkout
                     </Typography>
@@ -826,12 +1171,22 @@ export default function BookCard() {
                     fullWidth
                     onClick={() => setPurchaseModalOpen(false)}
                     sx={{
-                      borderRadius: '12px', textTransform: 'none',
-                      fontSize: 13, color: '#94A3B8', py: 1,
-                      height: 'auto', minHeight: '40px', minWidth: '100%',
-                      background: 'transparent', boxShadow: 'none',
-                      "&::before": { display: "none" },
-                      '&:hover': { bgcolor: '#F8FAFC', background: '#F8FAFC', transform: 'none' },
+                      borderRadius: '12px',
+                      textTransform: 'none',
+                      fontSize: 13,
+                      color: '#94A3B8',
+                      py: 1,
+                      height: 'auto',
+                      minHeight: '40px',
+                      minWidth: '100%',
+                      background: 'transparent',
+                      boxShadow: 'none',
+                      '&::before': { display: 'none' },
+                      '&:hover': {
+                        bgcolor: '#F8FAFC',
+                        background: '#F8FAFC',
+                        transform: 'none',
+                      },
                       '&:active': { transform: 'none' },
                     }}
                   >
@@ -848,11 +1203,14 @@ export default function BookCard() {
           <Box
             onClick={() => setPermissionModalOpen(false)}
             sx={{
-              position: 'fixed', inset: 0,
+              position: 'fixed',
+              inset: 0,
               bgcolor: 'rgba(0,0,0,0.5)',
               backdropFilter: 'blur(6px)',
               zIndex: 9999,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               p: { xs: 2, md: 4 },
             }}
           >
@@ -863,25 +1221,39 @@ export default function BookCard() {
               style={{ width: '100%', maxWidth: 450 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <Box sx={{
-                bgcolor: '#fff', borderRadius: '20px', overflow: 'hidden',
-                boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
-              }}>
-                <Box sx={{
-                  background: 'linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)',
-                  px: 3, py: 2,
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                }}>
+              <Box
+                sx={{
+                  bgcolor: '#fff',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
+                }}
+              >
+                <Box
+                  sx={{
+                    background: turquoiseGradient,
+                    px: 3,
+                    py: 2,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
                   <Typography fontSize={14} fontWeight={600} color="#fff">
                     ⚠️ Purchase Confirmation
                   </Typography>
+
                   <IconButton
                     onClick={() => setPermissionModalOpen(false)}
                     size="small"
                     sx={{
-                      color: '#fff', bgcolor: 'rgba(0,0,0,0.15)',
-                      borderRadius: '8px', p: 0.5,
-                      '&:hover': { bgcolor: 'rgba(0,0,0,0.3)' },
+                      color: '#fff',
+                      bgcolor: 'rgba(0,0,0,0.15)',
+                      borderRadius: '8px',
+                      p: 0.5,
+                      '&:hover': {
+                        bgcolor: 'rgba(0,0,0,0.3)',
+                      },
                     }}
                   >
                     ✕
@@ -889,14 +1261,24 @@ export default function BookCard() {
                 </Box>
 
                 <Box sx={{ p: 3 }}>
-                  <Typography fontSize={15} fontWeight={700} color="#1E293B" mb={2}>
+                  <Typography
+                    fontSize={15}
+                    fontWeight={700}
+                    color="#1E293B"
+                    mb={2}
+                  >
                     {permissionModalBook.title}
                   </Typography>
 
-                  <Typography fontSize={14} color="#475569" lineHeight={1.6} mb={3}>
+                  <Typography
+                    fontSize={14}
+                    color="#475569"
+                    lineHeight={1.6}
+                    mb={3}
+                  >
                     {permissionModalBook.allowDownload
-                      ? "Once the payment is completed, the book will be downloaded automatically."
-                      : "This is a one-time purchase. After successful payment, you will have lifetime access to read this material online."}
+                      ? 'Once the payment is completed, the book will be downloaded automatically.'
+                      : 'This is a one-time purchase. After successful payment, you will have lifetime access to read this material online.'}
                   </Typography>
 
                   <Stack direction="row" spacing={2}>
@@ -916,7 +1298,9 @@ export default function BookCard() {
                       fullWidth
                       onClick={() => {
                         setPermissionModalOpen(false);
-                        router.push(`/mybooks/payment/${permissionModalBook._id}`);
+                        router.push(
+                          `/mybooks/payment/${permissionModalBook._id}`
+                        );
                       }}
                       sx={modalPrimarySx}
                     >

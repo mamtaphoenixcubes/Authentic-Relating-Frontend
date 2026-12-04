@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Box, Typography } from '@mui/material';
@@ -7,7 +8,7 @@ export default function OfferingsHeroBanner({ offering }) {
     return (
         <Box
             sx={{
-                height: { xs: 260, sm: 340, md: 490 ,xl: 700  },
+                height: { xs: 260, sm: 340, md: 490, xl: 700 },
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: {
@@ -65,11 +66,17 @@ export default function OfferingsHeroBanner({ offering }) {
                 >
                     <Typography
                         sx={{
-                            fontSize: { xs: 20, sm: 36, md: 44 },
+                            fontSize: { xs: 30, sm: 46, md: 54, xl: 80 },
                             fontWeight: 700,
                             color: '#FFFFFF',
                             lineHeight: 1.1,
                             textShadow: '0 2px 16px rgba(0,0,0,0.4)',
+                            ml: {
+                                xs: 0,
+                                sm: -2,
+                                md: 2,
+                                xl: 5,
+                            },
                         }}
                     >
                         {offering.title}

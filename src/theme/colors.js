@@ -321,11 +321,11 @@ const colors = {
   // CONNECTION SECTION (extended)
   // =====================================================
   connectionSection: {
-    headerTitleColor: "#FF8A7A",
+    headerTitleColor: "#F9998D",
     headerDescriptionColor: "#444444",
 
-    toggleActiveBg: "#1976d2",
-    toggleActiveHoverBg: "#1565c0",
+    toggleActiveBg: "#3096E1",
+    toggleActiveHoverBg: "#3096E1",
     toggleActiveText: "#ffffff",
     toggleInactiveText: "#1976d2",
     toggleInactiveBorder: "#1976d2",
@@ -568,11 +568,11 @@ const colors = {
   // =====================================================
   whyItMatters: {
     overlay:
-      "linear-gradient(135deg, rgba(233,90,60,0.92), rgba(198,74,45,0.92))",
+      "linear-gradient(101.6deg, rgba(255, 130, 110, 0.9) 0%, rgba(222, 71, 47, 0.9) 100%)",
     // cardBorder: "2px solid rgb(255, 255, 255)",
     cardShadow: "0 8px 30px rgba(77, 77, 77, 0.2)",
     title: "#ffffff",
-    description: "rgba(255,255,255,0.9)",
+    description: "#FFFFFF",
   },
 
   // =====================================================
@@ -647,28 +647,28 @@ const colors = {
 
     // Gradient wrapper
     gradientBg:
-      "linear-gradient(135deg, #FFD27D 0%, #FFB347 50%, #FFA726 100%)",
+      "linear-gradient(98.89deg, #FFC566 0%, #F9A629 100%)",
     gradientShadow: "0 12px 30px rgba(0,0,0,0.12)",
 
     // Card
-    cardBg: "linear-gradient(135deg, #FF8A65 0%, #E53935 100%)",
+    cardBg: "linear-gradient(135deg, #FF826E 0%, #DE472F 100%)",
     cardTextColor: "#ffffff",
     cardBorder: "1px solid rgba(255,255,255,0.35)",
     cardShadow: "0 10px 20px rgba(0,0,0,0.2)",
     cardShadowHover: "0 20px 40px rgba(0,0,0,0.25)",
 
     // Split section
-    splitTitleColor: "#1d1d1d",
-    splitBodyColor: "#555555",
-    bulletTextColor: "#333333",
+    splitTitleColor: "#000000",
+    splitBodyColor: "#000000",
+    bulletTextColor: "#000000",
 
-    // Bullet dot colors (dynamic)
+    // Bullet dot colors
     bulletColors: [
-      "#FF6F61",
-      "#FFB74D",
-      "#42A5F5",
-      "#26C6DA",
-      "#FFA726",
+      "#FE826D",
+      "#FFC061",
+      "#3196E2",
+      "#53D2DB",
+      "#FFC061",
     ],
   },
   // =====================================================
@@ -688,7 +688,7 @@ const colors = {
     // How We Work cards
     howWeWorkCardBg:
       "linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05))",
-    howWeWorkCardBorder: "2px solid rgba(255, 255, 255, 0.67)",
+    howWeWorkCardBorder: "2px solid linear-gradient(106.27deg, #FFFFFF 33.98%, #000000 105.14%)",
     howWeWorkCardBorderHover: "1.5px solid rgba(255,255,255,0.9)",
     howWeWorkCardShadowHover: "0 20px 40px rgba(0,0,0,0.25)",
     howWeWorkCardText: "#ffffff",
@@ -1264,14 +1264,16 @@ const colors = {
   // =====================================================
   // REAL RESULTS SECTION
   // =====================================================
-  realResults: {
-    impactTitleColor: "#1d1d1d",
-    impactBodyColor: "#444444",
-    bulletTextColor: "#555555",
-    reimaginedTitleColor: "#1d1d1d",
-    reimaginedBodyColor: "#444444",
+ realResults: {
+    impactTitleColor: "#000000",
+    impactBodyColor: "#000000",
+    bulletTextColor: "#000000",
+    reimaginedTitleColor: "#000000",
+    reimaginedBodyColor: "#000000",
 
-    ctaBg: "linear-gradient(135deg, #FFD27A 0%, #FFB347 50%, #FFA726 100%)",
+    // 👇 Your new background gradient 👇
+    ctaBg: "linear-gradient(98.89deg, #FFC566 0%, #F9A629 100%)",
+    
     ctaShadow: "0 10px 25px rgba(0,0,0,0.15)",
     ctaTextColor: "#ffffff",
 
@@ -1280,16 +1282,16 @@ const colors = {
     ctaButtonShadow: "0px 10px 25px rgba(0,0,0,0.25)",
     ctaButtonBorderGradient:
       "linear-gradient(106deg, #FFFFFF 34%, rgba(255,255,255,0.1) 105%)",
-  },
+},
   // =====================================================
   // AUTHENTIC RELATING HEADER SECTION
   // =====================================================
   authenticRelatingHeader: {
-    headingColor: "#1d1d1d",
-    subheadingColor: "#555555",
-    servicesColor: "#1d1d1d",
-    textColumnTitleColor: "#1d1d1d",
-    textColumnBodyColor: "#444444",
+    headingColor: "#000000",
+    subheadingColor: "#000000",
+    servicesColor: "#000000",
+    textColumnTitleColor: "#000000",
+    textColumnBodyColor: "#000000",
 
     // Card
     cardBg: "#6d6c6c",
@@ -1321,23 +1323,28 @@ const colors = {
   // ANCIENT ORIGINS SECTION
   // =====================================================
   ancientOrigins: {
-    headerBackground: "linear-gradient(90deg, #93C5FD, #1D4ED8)",
+    headerBackground: "linear-gradient(98.48deg, #95C4FF 0%, #087EDF 100%)",
     headerBorder: "2px solid rgb(255, 255, 255)",
     headerShadow: "0 8px 30px rgba(0,0,0,0.2)",
     headerText: "#ffffff",
-    cardBackground: "linear-gradient(135deg, #FDBA74, #F59E0B)",
+
+    cardBackground: "linear-gradient(98.89deg, #FFC566 0%, #F9A629 100%)",
     cardBorder: "2px solid rgb(255, 255, 255)",
     cardShadow: "0 8px 30px rgba(0,0,0,0.2)",
     cardTitleText: "#ffffff",
-    circleBackground: "rgba(255,255,255,0.08)",
+
+    // CIRCLE
+
     circleBackdropBlur: "blur(6px)",
     circleBackdropBlurXs: "blur(2px)",
-    circleText: "#ffffff",
+    circleText: "#000000",
+
     borderColors: [
       "#53D2DB", "#FFE8C5", "#FE826D", "#3196E2",
       "#53D2DB", "#FFE8C5", "#FE826D",
       "#F87171", "#3196E2", "#FFE8C5", "#3196E2",
     ],
+
     borderFallback: "#53D2DB",
     dotActive: "#ffffff",
     dotInactive: "rgba(255,255,255,0.4)",
@@ -1370,6 +1377,14 @@ const colors = {
       "#B678F3",
     ],
   },
+
+  // =====================================================
+  // RELATING CIRCLES
+  // =====================================================
+  relatingCircles: {
+    headerTitle: "#000000",
+    headerSubtitle: "#000000",
+  },
   // =====================================================
   // PRINCIPLES OF AUTHENTIC RELATING (page section)
   // =====================================================
@@ -1386,7 +1401,7 @@ const colors = {
   // =====================================================
   offeringsInnerDetail: {
     title: "#0077D1",
-    description: "#4B5563",
+    description: "#444444",
     relatedEventsTitle: "#444444",
     viewAll: "#0077D1",
     viewAllHover: "#0055A0",

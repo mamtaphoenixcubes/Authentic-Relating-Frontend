@@ -187,7 +187,7 @@ export default function OurApproach() {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeInUp}
-                    sx={{...styles.howWeWorkWrapper,mt: 5, pb: 2 }}
+                    sx={{ ...styles.howWeWorkWrapper, mt: 5, pb: 2 }}
                 >
                     <MotionBox variants={staggerContainer} sx={{
                         ...styles.howWeWorkBox,
@@ -217,7 +217,26 @@ export default function OurApproach() {
                                 >
                                     <MotionBox
                                         variants={cardVariants}
-                                        sx={styles.howWeWorkCard}
+                                        // sx={styles.howWeWorkCard}
+                                        sx={{
+                                            ...styles.howWeWorkCard,
+                                            // Remove solid border (it would cause a "double line" with ::before)
+                                            border: 'none',
+                                            position: 'relative',
+                                            '&::before': {
+                                                content: '""',
+                                                position: 'absolute',
+                                                inset: '-2px',
+                                                borderRadius: '18px', // = container radius + 2px inset
+                                                padding: '2px',
+                                                background: 'linear-gradient(105.94deg, #FFFFFF 2.2%, #ff9180 100%)',
+                                                WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                                                WebkitMaskComposite: 'xor',
+                                                maskComposite: 'exclude',
+                                                pointerEvents: 'none',
+                                                zIndex: 1,
+                                            },
+                                        }}
                                     >
                                         <MotionTypography
                                             initial={{ opacity: 0, y: 10 }}
@@ -278,8 +297,26 @@ export default function OurApproach() {
                             variants={staggerContainer}
                             sx={{
                                 ...styles.pointsContainer,
-                                border: "2px solid #FFFFFF !important",
-                                borderRadius: (styles.pointsContainer && styles.pointsContainer.borderRadius) || 2,
+                                // Remove solid border (it would cause a "double line" with ::before)
+                                border: 'none',
+                                position: 'relative', // required for ::before positioning
+
+                                color: "#FFFFFF",
+
+                                // Gradient border that respects border-radius
+                                '&::before': {
+                                    content: '""',
+                                    position: 'absolute',
+                                    inset: '-2px',
+                                    borderRadius: '18px', // = container radius + 2px inset
+                                    padding: '2px',
+                                    background: 'linear-gradient(105.94deg, #FFFFFF 2.2%, #fdd377 100%)',
+                                    WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                                    WebkitMaskComposite: 'xor',
+                                    maskComposite: 'exclude',
+                                    pointerEvents: 'none',
+                                    zIndex: 1,
+                                },
                             }}
                         >
                             {otherPoints.map((point, index) => (
@@ -288,7 +325,6 @@ export default function OurApproach() {
                                     variants={pointCardVariants}
                                     sx={{
                                         ...styles.pointCard,
-                                        border: "2px solid #FFFFFF !important",
                                     }}
                                 >
                                     <MotionTypography
@@ -323,13 +359,13 @@ export default function OurApproach() {
                             </Typography>
 
                             <Box sx={styles.coreImageWrapper}>
-                                    <Image
-                                        src={styles.coreImageSrc || '/arwork/coretraining.png'}
-                                        alt="Focus Areas"
-                                        fill
-                                        style={styles.coreImage}
-                                        sizes="(max-width: 600px) 100vw, 50vw"
-                                    />
+                                <Image
+                                    src={styles.coreImageSrc || '/arwork/coretraining.png'}
+                                    alt="Focus Areas"
+                                    fill
+                                    style={styles.coreImage}
+                                    sizes="(max-width: 600px) 100vw, 50vw"
+                                />
                             </Box>
                         </MotionBox>
                     </Box>
