@@ -142,13 +142,20 @@ export default function SignUpPage() {
             if (response.data.status === 1) {
                 console.log('✅ Registration successful');
 
-                // Store user data if returned from API
-                if (response.data.user) {
-                    localStorage.setItem('user', JSON.stringify(response.data.user));
+                // Signup APIs can return the created user directly or inside an envelope.
+                const responseData = response.data;
+                const registeredUser = responseData.user || responseData.data ||
+                    responseData.detailsOfUser || responseData.userData ||
+                    (responseData._id ? responseData : null);
+                if (registeredUser) {
+                    const { password, ...safeUser } = registeredUser;
+                    localStorage.setItem('user', JSON.stringify(safeUser));
                 }
                 if (response.data.token) {
                     localStorage.setItem('token', response.data.token);
-                    localStorage.setItem('refreshToken', response.data.refreshToken);
+                    if (response.data.refreshToken) {
+                        localStorage.setItem('refreshToken', response.data.refreshToken);
+                    }
                 }
 
                 if (action && bookId) {

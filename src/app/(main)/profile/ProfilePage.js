@@ -266,19 +266,13 @@ export default function ProfilePage() {
 
 
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (!token) {
-            router.push('/LoginPage');
-            return;
-        }
-
         const storedUser = localStorage.getItem('user');
 
         if (storedUser) {
             const parsedUser = JSON.parse(storedUser);
 
             if (parsedUser.profile && !parsedUser.profile.startsWith('http')) {
-                parsedUser.profile = `${process.env.NEXT_PUBLIC_API_URL}/${parsedUser.profile}`;
+                parsedUser.profile = `${process.env.NEXT_PUBLIC_API_URL}/${parsedUser.profile.replace(/^\//, '')}`;
             }
 
             setUserData(parsedUser);
